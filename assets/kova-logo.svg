@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 48" fill="none" aria-hidden="true">
+  <!-- Minimal geometric KOVA monogram + architectural wordmark -->
+  <g fill="#151413">
+    <!-- Geometric split-chevron K mark -->
+    <rect x="0" y="10" width="4.5" height="28"/>
+    <polygon points="8.5,24 22.5,10 28.5,10 14.5,24 28.5,38 22.5,38"/>
+    <!-- Architectural O -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M47 10c-8.284 0-14.5 6.044-14.5 14S38.716 38 47 38s14.5-6.044 14.5-14S55.284 10 47 10zm0 4.3c5.633 0 9.8 4.21 9.8 9.7s-4.167 9.7-9.8 9.7-9.8-4.21-9.8-9.7 4.167-9.7 9.8-9.7z"/>
+    <!-- Sharp V -->
+    <polygon points="65.5,10 70.6,10 79.5,32.2 88.4,10 93.5,10 81.9,38 77.1,38"/>
+    <!-- Minimalist barless A -->
+    <polygon points="113.5,10 118.4,10 130.5,38 125.4,38 116,15.6 106.6,38 101.5,38"/>
+    <rect x="111.5" y="28.2" width="9" height="3.8"/>
+  </g>
+</svg>
