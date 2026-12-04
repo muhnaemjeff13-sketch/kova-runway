@@ -579,8 +579,59 @@
     return r - Math.PI;
   };
 
+  const DialogScrollLock = (() => {
+    let locked = false;
+    let savedY = 0;
+
+    const hasOpenDialog = () => Boolean(document.querySelector('dialog.kova-dialog[open]'));
+
+    const sync = () => {
+      const open = hasOpenDialog();
+      if (open && !locked) {
+        savedY = window.scrollY || window.pageYOffset || 0;
+        const sbw = window.innerWidth - document.documentElement.clientWidth;
+        locked = true;
+        document.documentElement.classList.add('kova-scroll-locked');
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${savedY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        if (sbw > 0) document.body.style.paddingRight = `${sbw}px`;
+      } else if (!open && locked) {
+        locked = false;
+        document.documentElement.classList.remove('kova-scroll-locked');
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.paddingRight = '';
+        window.scrollTo({ top: savedY, left: 0, behavior: 'instant' });
+      }
+    };
+
+    const init = () => {
+      const dialogs = Array.from(document.querySelectorAll('dialog.kova-dialog'));
+      const obs = new MutationObserver(sync);
+      dialogs.forEach((dlg) => {
+        obs.observe(dlg, { attributes: true, attributeFilter: ['open'] });
+        dlg.addEventListener('close', sync);
+        const stopBackdropScroll = (e) => {
+          if (e.target === dlg) e.preventDefault();
+        };
+        dlg.addEventListener('wheel', stopBackdropScroll, { passive: false });
+        dlg.addEventListener('touchmove', stopBackdropScroll, { passive: false });
+      });
+      sync();
+    };
+
+    return { sync, init };
+  })();
+
   function closeAnimatedDialog(dlg, onClosed, fallbackMs = 320) {
     if (!dlg || !dlg.open) {
+      DialogScrollLock.sync();
       if (typeof onClosed === 'function') onClosed();
       return;
     }
@@ -590,6 +641,7 @@
     if (reduced) {
       dlg.classList.remove('is-closing');
       dlg.close();
+      DialogScrollLock.sync();
       if (typeof onClosed === 'function') onClosed();
       return;
     }
@@ -606,6 +658,7 @@
       dlg.classList.remove('is-closing');
       delete dlg.dataset.closing;
       if (dlg.open) dlg.close();
+      DialogScrollLock.sync();
       if (typeof onClosed === 'function') onClosed();
     };
 
@@ -700,6 +753,7 @@
 
     closeDrawer(onClosed) {
       if (!this.dialog || !this.dialog.open) {
+        DialogScrollLock.sync();
         if (typeof onClosed === 'function') onClosed();
         return;
       }
@@ -709,6 +763,7 @@
       if (reduced) {
         this.dialog.classList.remove('is-closing');
         this.dialog.close();
+        DialogScrollLock.sync();
         if (typeof onClosed === 'function') onClosed();
         return;
       }
@@ -725,6 +780,7 @@
         this.dialog.classList.remove('is-closing');
         if (this.dialog.open) this.dialog.close();
         this.isClosing = false;
+        DialogScrollLock.sync();
         if (typeof onClosed === 'function') onClosed();
       };
 
@@ -1872,8 +1928,10 @@
           const py = clamp(((e.clientY - rect.top) / Math.max(1, rect.height)) * 100, 0, 100);
           qvImg.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
         });
-        qvStage.addEventListener('pointerleave', () => {
-          if (qvStage.classList.contains('is-zoomed')) toggleZoom(true);
+        qvStage.addEventListener('pointerleave', (e) => {
+          if (e.pointerType === 'mouse' && qvStage.classList.contains('is-zoomed')) {
+            toggleZoom(true);
+          }
         });
         this._resetQvZoom = () => toggleZoom(true);
       }
@@ -2206,6 +2264,8 @@
 
       document.getElementById('qv-vendor').textContent = item.vendor;
       document.getElementById('qv-title').textContent = item.name;
+      const mobileTitleEl = document.getElementById('qv-mobile-title');
+      if (mobileTitleEl) mobileTitleEl.textContent = item.name;
       const badgeEl = document.getElementById('qv-badge');
       if (badgeEl) {
         badgeEl.hidden = !item.badge;
@@ -2335,6 +2395,10 @@
       this.qvDialog.classList.remove('is-closing');
       delete this.qvDialog.dataset.closing;
       this.qvDialog.showModal();
+      const splitEl = this.qvDialog.querySelector('.qv-split');
+      const specScroll = this.qvDialog.querySelector('.qv-spec__scroll');
+      if (splitEl) splitEl.scrollTop = 0;
+      if (specScroll) specScroll.scrollTop = 0;
     }
   }
 
@@ -4295,6 +4359,7 @@
      8. Bootstrap
      ======================================================================== */
 
+  DialogScrollLock.init();
   const bag = new StylingBag();
   window.KovaBag = bag;
   window.KovaShop = new ShopCatalog(bag);
