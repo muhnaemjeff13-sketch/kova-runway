@@ -1100,7 +1100,7 @@ runway-section.is-playing .rw__auto .rw__auto-pause {
 }
 
 .rw__tick[aria-current="true"] {
-  flex: 0 0 190px;
+  flex: 0 1 224px;
   color: var(--rw-text);
 }
 

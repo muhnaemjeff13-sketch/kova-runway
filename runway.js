@@ -63,6 +63,15 @@
       srcset: 'https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-2.webp 1080w',
       products: ['crew-heather', 'denim-indigo', 'kova-court-02'],
     },
+    {
+      edit: 'men',
+      index: 6,
+      name: 'Midnight Street',
+      description: 'A deep navy 520gsm crewneck, washed charcoal wide denim, and low-profile suede runners.',
+      image: 'assets/model-m-7.png',
+      srcset: '',
+      products: ['crew-navy', 'denim-charcoal', 'kova-low-01'],
+    },
   ];
 
   const WOMEN_LOOKS = [
@@ -119,6 +128,15 @@
       image: 'assets/model-w-6.png',
       srcset: '',
       products: ['crew-heather', 'trouser-espresso', 'kova-court-02'],
+    },
+    {
+      edit: 'women',
+      index: 6,
+      name: 'Sand Atelier',
+      description: 'A warm sand 520gsm crewneck, pleated wide espresso trousers, and stone-grey suede runners.',
+      image: 'assets/model-w-7.png',
+      srcset: '',
+      products: ['crew-sand', 'trouser-espresso', 'kova-low-01'],
     },
   ];
 
@@ -399,6 +417,27 @@
           { id: 56836002251057, a: true, o: ['M'] },
           { id: 56836002218289, a: true, o: ['L'] },
           { id: 56836002283825, a: true, o: ['XL'] },
+        ],
+      },
+      {
+        id: 'crew-navy',
+        name: 'Navy 520gsm Crewneck',
+        vendor: 'KOVA Men · Fleece',
+        department: 'men',
+        category: 'tops',
+        badge: 'New',
+        optionName: 'Size',
+        price: 10500,
+        image: 'assets/kova-crew-navy.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Deep architectural navy heavyweight 520gsm loopback cotton crewneck with relaxed dropped shoulders and dense ribbed trim.',
+        fit: 'Men’s boxy studio drape · 520gsm loopback cotton · Pre-shrunk',
+        materials: '100% 520gsm custom-milled loopback cotton fleece garment-dyed in deep midnight navy. Cold wash inside-out, dry flat.',
+        variants: [
+          { id: 57115167000401, a: true, o: ['S'] },
+          { id: 57115167000402, a: true, o: ['M'] },
+          { id: 57115167000403, a: true, o: ['L'] },
+          { id: 57115167000404, a: true, o: ['XL'] },
         ],
       },
       {
@@ -1138,7 +1177,7 @@
             <p class="bag-empty__desc">Spin the 3D Runway to build a 3-piece uniform and unlock 10% off, or browse individual pieces in the archive.</p>
             <div class="bag-empty__actions">
               <button type="button" class="bag-empty__cta" data-bag-nav="runway">Explore 3D Runway</button>
-              <button type="button" class="bag-empty__link" data-bag-nav="shop">Browse all 12 archive pieces</button>
+              <button type="button" class="bag-empty__link" data-bag-nav="shop">Browse all 19 archive pieces</button>
             </div>
           </div>
         `;
