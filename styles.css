@@ -1100,7 +1100,7 @@ runway-section.is-playing .rw__auto .rw__auto-pause {
 }
 
 .rw__tick[aria-current="true"] {
-  flex: 0 1 224px;
+  flex: 0 0 212px;
   color: var(--rw-text);
 }
 
@@ -2763,7 +2763,7 @@ runway-section.rw--zoom .rw__lb-model .rw__pin-dot {
   }
 
   .rw__tick[aria-current="true"] {
-    flex: 0 0 130px;
+    flex: 0 0 168px;
   }
 }
 
