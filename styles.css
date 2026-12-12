@@ -2027,7 +2027,7 @@ runway-section.rw--list.has-dividers .rw__item:last-child {
   z-index: 40;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear .95s;
+  transition: visibility 0s linear 480ms;
 }
 
 .rw__lb::before {
@@ -2036,7 +2036,7 @@ runway-section.rw--list.has-dividers .rw__item:last-child {
   inset: 0;
   background: var(--rw-stage);
   opacity: 0;
-  transition: opacity .6s var(--ease-out) .15s;
+  transition: opacity 380ms var(--ease-out) 0s;
 }
 
 runway-section.rw--zoom .rw__lb {
@@ -2045,9 +2045,15 @@ runway-section.rw--zoom .rw__lb {
   transition: visibility 0s linear 0s;
 }
 
+runway-section.rw--zoom-closing .rw__lb {
+  visibility: visible;
+  pointer-events: none;
+  transition: visibility 0s linear 0s;
+}
+
 runway-section.rw--zoom .rw__lb::before {
   opacity: 1;
-  transition: opacity .45s var(--ease-out) 0s;
+  transition: opacity 360ms var(--ease-out) 0s;
 }
 
 runway-section.rw--zoom .rw__actors,
@@ -2056,7 +2062,13 @@ runway-section.rw--zoom .rw__head,
 runway-section.rw--zoom .rw__walk {
   opacity: 0;
   pointer-events: none;
-  transition: opacity .35s var(--ease-out) 0s;
+  transition: opacity 260ms var(--ease-out) 0s;
+}
+
+runway-section.rw--zoom-closing .rw__heroes {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
 }
 
 .rw__lb-stage {
@@ -2073,11 +2085,16 @@ runway-section.rw--zoom .rw__walk {
   flex: 0 0 auto;
   cursor: default;
   transform-origin: 0 100%;
-  transition: transform .95s var(--ease-out);
+  transition: transform 480ms var(--ease-out);
 }
 
 .rw__lb-model .rw__pins {
   display: block !important;
+  transition: opacity 150ms var(--ease-out);
+}
+
+runway-section.rw--zoom-closing .rw__lb-model .rw__pins {
+  opacity: 0;
 }
 
 .rw__lb-top {
@@ -8576,6 +8593,33 @@ dialog.bundle-modal[open].is-closing::backdrop {
 
 /* Tablet Quick View stays 2-column (750px - 959px) so title, price, sizes & CTA fit above fold */
 @media (min-width: 750px) and (max-width: 959px) {
+  .rw__ticks {
+    display: none;
+  }
+
+  .rw__mobile-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    letter-spacing: .16em;
+    font-variant-numeric: tabular-nums;
+    color: var(--rw-text);
+  }
+
+  .rw__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rw__num {
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+  }
+
   dialog.qv-modal {
     width: min(740px, calc(100% - 24px));
     height: min(82dvh, 660px);
@@ -8706,29 +8750,33 @@ dialog.bundle-modal[open].is-closing::backdrop {
     right: 6px;
   }
 
-  /* Mobile FLIP "View Look" Lightbox Clears Sticky Header Completely */
+  /* Mobile FLIP "View Look" Lightbox Clears Sticky Header & Stays Fixed Throughout Close FLIP */
   html.kova-lb-locked,
   html.kova-lb-locked body {
     overflow: hidden !important;
   }
 
-  runway-section.rw--zoom {
+  .rw__lb {
+    position: fixed;
+    inset: 0;
+    bottom: 0;
+    z-index: 100;
+  }
+
+  runway-section.rw--zoom,
+  runway-section.rw--zoom-closing {
     position: relative;
     z-index: 95;
   }
 
-  runway-section.rw--zoom .rw__left {
+  runway-section.rw--zoom .rw__left,
+  runway-section.rw--zoom-closing .rw__left {
     z-index: 100 !important;
   }
 
-  runway-section.rw--zoom .rw__panel {
+  runway-section.rw--zoom .rw__panel,
+  runway-section.rw--zoom-closing .rw__panel {
     z-index: 0 !important;
-  }
-
-  runway-section.rw--zoom .rw__lb {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
   }
 
   .rw__lb-top {

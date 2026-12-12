@@ -3829,7 +3829,7 @@
             if (addBtn) addBtn.focus();
           } else if (this.zoomed) {
             e.preventDefault();
-            this.closePopup();
+            this.closePopup(true);
           }
         }
       });
@@ -4039,6 +4039,7 @@
       this.engage();
       this.clearHot();
       clearTimeout(this.lbClearTimer);
+      this.classList.remove('rw--zoom-closing');
 
       const heroFigure = hero.querySelector('.rw__figure');
       const heroShadow = hero.querySelector('.rw__shadow');
@@ -4098,13 +4099,16 @@
       if (this.lbCloseBtn) this.lbCloseBtn.focus({ preventScroll: true });
     }
 
-    closePopup() {
+    closePopup(restoreKeyboardFocus = false) {
       if (!this.zoomed || !this.lbEl || !this.lbStage) return;
       const focusInside = this.lbEl.contains(document.activeElement);
       const wrap = this.lbStage.querySelector('.rw__lb-model');
       const hero = this.heroes[this.index];
       const heroFigure = hero && hero.querySelector('.rw__figure');
       const figClone = wrap && wrap.querySelector('.rw__figure');
+
+      this.zoomed = false;
+      this.clearHot();
 
       if (!this.reducedMotion && wrap && heroFigure && figClone) {
         const a = heroFigure.getBoundingClientRect();
@@ -4113,25 +4117,34 @@
           const dx = a.left - b.left;
           const dy = a.bottom - b.bottom;
           const sc = a.height / b.height;
+          this.classList.add('rw--zoom-closing');
+          this.classList.remove('rw--zoom');
+          void wrap.offsetWidth;
           wrap.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+        } else {
+          this.classList.remove('rw--zoom', 'rw--zoom-closing');
         }
+      } else {
+        this.classList.remove('rw--zoom', 'rw--zoom-closing');
       }
 
-      this.zoomed = false;
-      this.classList.remove('rw--zoom');
-      document.documentElement.classList.remove('kova-lb-locked');
       this.lbEl.setAttribute('aria-hidden', 'true');
-      this.clearHot();
 
       clearTimeout(this.lbClearTimer);
       this.lbClearTimer = setTimeout(
         () => {
-          if (!this.zoomed && this.lbStage) this.lbStage.innerHTML = '';
+          if (!this.zoomed) {
+            this.classList.remove('rw--zoom-closing');
+            document.documentElement.classList.remove('kova-lb-locked');
+            if (this.lbStage) this.lbStage.innerHTML = '';
+          }
         },
-        this.reducedMotion ? 0 : 950
+        this.reducedMotion ? 0 : 480
       );
 
-      if (focusInside && this.stage) this.stage.focus({ preventScroll: true });
+      if (restoreKeyboardFocus && focusInside && this.stage) {
+        this.stage.focus({ preventScroll: true });
+      }
     }
 
     clearHot() {
