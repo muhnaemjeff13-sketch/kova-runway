@@ -14,8 +14,8 @@
       index: 0,
       name: 'The City Edit',
       description: 'A charcoal ribbed knit, wide indigo denim, and low-profile suede runners.',
-      image: 'https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp',
-      srcset: 'https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-1.webp 1080w',
+      image: 'assets/model-m-1.webp',
+      srcset: '',
       products: ['knit-charcoal', 'denim-indigo', 'kova-low-01'],
     },
     {
@@ -23,8 +23,8 @@
       index: 1,
       name: 'Gallery Opening',
       description: 'A crisp heavyweight white tee, washed charcoal denim, and minimalist court leather.',
-      image: 'https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp',
-      srcset: 'https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-5.webp 1080w',
+      image: 'assets/model-m-2.webp',
+      srcset: '',
       products: ['tee-white', 'denim-charcoal', 'kova-court-02'],
     },
     {
@@ -32,8 +32,8 @@
       index: 2,
       name: 'Olive Study',
       description: 'Chunky olive knitwear over wide umber twill trousers. A grounded palette.',
-      image: 'https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp',
-      srcset: 'https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-4.webp 1080w',
+      image: 'assets/model-m-3.webp',
+      srcset: '',
       products: ['knit-olive', 'trouser-umber', 'kova-low-01'],
     },
     {
@@ -41,8 +41,8 @@
       index: 3,
       name: 'After Hours',
       description: 'Matte noir jersey, relaxed indigo wide denim, and obsidian leather.',
-      image: 'https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp',
-      srcset: 'https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-6.webp 1080w',
+      image: 'assets/model-m-4.webp',
+      srcset: '',
       products: ['tee-noir', 'denim-indigo', 'kova-noir-03'],
     },
     {
@@ -50,8 +50,8 @@
       index: 4,
       name: 'Autumn Layer',
       description: 'Rust-brown ribbed knitwear paired with washed charcoal wide denim.',
-      image: 'https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp',
-      srcset: 'https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-3.webp 1080w',
+      image: 'assets/model-m-5.webp',
+      srcset: '',
       products: ['knit-rust', 'denim-charcoal', 'kova-noir-03'],
     },
     {
@@ -59,8 +59,8 @@
       index: 5,
       name: 'Studio Day',
       description: 'A heather 520gsm crewneck, easy indigo denim, and cream court leather.',
-      image: 'https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp',
-      srcset: 'https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-2.webp 1080w',
+      image: 'assets/model-m-6.webp',
+      srcset: '',
       products: ['crew-heather', 'denim-indigo', 'kova-court-02'],
     },
     {
@@ -572,6 +572,28 @@
     ],
   };
 
+  const ITEM_EXTRA_META = {
+    'knit-charcoal': { modelFit: 'Model is 183cm wearing L', colorwayGroup: 'ribbed-knit', colorName: 'Charcoal', swatch: '#2c2d30' },
+    'knit-olive': { modelFit: 'Model is 183cm wearing L', colorwayGroup: 'ribbed-knit', colorName: 'Olive', swatch: '#4e5740' },
+    'knit-rust': { modelFit: 'Model is 183cm wearing L', colorwayGroup: 'ribbed-knit', colorName: 'Rust', swatch: '#7a4630' },
+    'crew-heather': { modelFit: 'Models: 183cm wearing L · 172cm wearing S', colorwayGroup: 'crew-520', colorName: 'Ash Heather', swatch: '#b8b9bb' },
+    'crew-navy': { modelFit: 'Model is 178cm wearing L', colorwayGroup: 'crew-520', colorName: 'Midnight Navy', swatch: '#24314a' },
+    'crew-sand': { modelFit: 'Model is 172cm wearing S', colorwayGroup: 'crew-520', colorName: 'Limestone Sand', swatch: '#cfc1ab' },
+    'tee-white': { modelFit: 'Model is 183cm wearing L', colorwayGroup: 'boxy-tee', colorName: 'Gallery White', swatch: '#f4f3ef' },
+    'tee-noir': { modelFit: 'Models: 183cm wearing L · 172cm wearing S', colorwayGroup: 'boxy-tee', colorName: 'Matte Noir', swatch: '#181818' },
+    'denim-indigo': { modelFit: 'Model is 183cm wearing 32', colorwayGroup: 'wide-denim', colorName: 'Vintage Indigo', swatch: '#4a627d' },
+    'denim-charcoal': { modelFit: 'Model is 183cm wearing 32', colorwayGroup: 'wide-denim', colorName: 'Washed Charcoal', swatch: '#3a3c3e' },
+    'trouser-umber': { modelFit: 'Model is 183cm wearing 32', colorwayGroup: 'wide-trouser-m', colorName: 'Brushed Umber', swatch: '#5e4637' },
+    'trouser-espresso': { modelFit: 'Model is 172cm wearing 26', colorwayGroup: 'wide-trouser-w', colorName: 'Deep Espresso', swatch: '#3f312a' },
+    'trouser-slate': { modelFit: 'Model is 172cm wearing 26', colorwayGroup: 'wide-trouser-w', colorName: 'Slate Wool', swatch: '#52565c' },
+    'knit-turtleneck': { modelFit: 'Model is 172cm wearing S', colorwayGroup: 'women-knit', colorName: 'Charcoal', swatch: '#2e2f32' },
+    'hoodie-olive-w': { modelFit: 'Model is 172cm wearing S', colorwayGroup: 'women-fleece', colorName: 'Studio Olive', swatch: '#45513a' },
+    'shirt-poplin': { modelFit: 'Model is 172cm wearing S', colorwayGroup: 'women-shirt', colorName: 'Bone Poplin', swatch: '#eae6dc' },
+    'kova-low-01': { modelFit: 'Unisex EU 36–46 · True to size', colorwayGroup: 'footwear', colorName: 'Stone / Cream', swatch: '#d4cfc5' },
+    'kova-court-02': { modelFit: 'Unisex EU 36–46 · True to size', colorwayGroup: 'footwear', colorName: 'Off-White / Noir', swatch: '#edeae3' },
+    'kova-noir-03': { modelFit: 'Unisex EU 36–46 · True to size', colorwayGroup: 'footwear', colorName: 'Obsidian / Chalk', swatch: '#1d1d1f' },
+  };
+
   function validateCatalog(data) {
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.looks)) {
       throw new Error('The product list is unavailable.');
@@ -588,6 +610,13 @@
         !Array.isArray(item.variants)
       ) {
         throw new Error('The product list is unavailable.');
+      }
+      const extra = ITEM_EXTRA_META[item.id];
+      if (extra) {
+        item.modelFit = extra.modelFit;
+        item.colorwayGroup = extra.colorwayGroup;
+        item.colorName = extra.colorName;
+        item.swatch = extra.swatch;
       }
       itemMap.set(item.id, item);
       for (const v of item.variants) {
@@ -1029,6 +1058,10 @@
       document.querySelectorAll('[data-cart-count]').forEach((el) => {
         el.textContent = String(totalQty);
       });
+      const rw = document.querySelector('runway-section');
+      if (rw && typeof rw.syncWithBag === 'function') {
+        rw.syncWithBag();
+      }
     }
 
     computePricing() {
@@ -1177,7 +1210,7 @@
             <p class="bag-empty__desc">Spin the 3D Runway to build a 3-piece uniform and unlock 10% off, or browse individual pieces in the archive.</p>
             <div class="bag-empty__actions">
               <button type="button" class="bag-empty__cta" data-bag-nav="runway">Explore 3D Runway</button>
-              <button type="button" class="bag-empty__link" data-bag-nav="shop">Browse all 19 archive pieces</button>
+              <button type="button" class="bag-empty__link" data-bag-nav="shop">Browse all ${this.catalog.items.length} archive pieces</button>
             </div>
           </div>
         `;
@@ -1881,9 +1914,12 @@
       this.lookbookDialog = document.getElementById('lookbook-dialog');
       this.lookbookGrid = document.getElementById('lookbook-grid');
       this.qvDialog = document.getElementById('quickview-dialog');
+      this.mobileNavDialog = document.getElementById('mobile-nav-dialog');
+      this.mobileNavBtn = document.getElementById('open-mobile-nav');
       this.qvState = { productId: null, variantId: null };
 
       this.bindDialogs();
+      this.bindMobileNav();
       this.bindNav();
       this.initScrollSpy();
     }
@@ -2053,6 +2089,127 @@
           this.renderLookbookEdit(tab.dataset.lbEdit);
         });
       }
+
+      // Quick View thumbnail horizontal scroll arrows
+      const qvThumbs = document.getElementById('qv-thumbs');
+      const prevThumbBtn = document.querySelector('[data-qv-thumbs-prev]');
+      const nextThumbBtn = document.querySelector('[data-qv-thumbs-next]');
+      const syncThumbArrows = () => {
+        if (!qvThumbs || !prevThumbBtn || !nextThumbBtn) return;
+        const overflow = qvThumbs.scrollWidth > qvThumbs.clientWidth + 4;
+        prevThumbBtn.hidden = !overflow || qvThumbs.scrollLeft <= 2;
+        nextThumbBtn.hidden = !overflow || qvThumbs.scrollLeft + qvThumbs.clientWidth >= qvThumbs.scrollWidth - 2;
+      };
+      this._syncQvThumbArrows = syncThumbArrows;
+      if (qvThumbs && prevThumbBtn && nextThumbBtn) {
+        prevThumbBtn.addEventListener('click', () => {
+          qvThumbs.scrollBy({ left: -160, behavior: 'smooth' });
+        });
+        nextThumbBtn.addEventListener('click', () => {
+          qvThumbs.scrollBy({ left: 160, behavior: 'smooth' });
+        });
+        qvThumbs.addEventListener('scroll', syncThumbArrows, { passive: true });
+        window.addEventListener('resize', syncThumbArrows, { passive: true });
+      }
+    }
+
+    bindMobileNav() {
+      if (!this.mobileNavDialog || !this.mobileNavBtn) return;
+      const syncExpanded = (open) => {
+        this.mobileNavBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      const closeNav = (onClosed) => {
+        syncExpanded(false);
+        closeAnimatedDialog(this.mobileNavDialog, onClosed);
+      };
+
+      this.mobileNavBtn.addEventListener('click', () => {
+        if (this.mobileNavDialog.open) {
+          closeNav();
+          return;
+        }
+        this.mobileNavDialog.classList.remove('is-closing');
+        delete this.mobileNavDialog.dataset.closing;
+        this.mobileNavDialog.showModal();
+        syncExpanded(true);
+      });
+
+      this.mobileNavDialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeNav();
+      });
+
+      this.mobileNavDialog.addEventListener('close', () => syncExpanded(false));
+
+      this.mobileNavDialog.addEventListener('click', (e) => {
+        if (e.target.closest('[data-dialog-close]')) {
+          closeNav();
+          return;
+        }
+        if (e.target === this.mobileNavDialog) {
+          const rect = this.mobileNavDialog.getBoundingClientRect();
+          const inside =
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom;
+          if (!inside) closeNav();
+          return;
+        }
+
+        const deptLink = e.target.closest('[data-mobile-dept]');
+        if (deptLink) {
+          e.preventDefault();
+          const dept = deptLink.dataset.mobileDept;
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const behavior = reduced ? 'auto' : 'smooth';
+          closeNav(() => {
+            const rw = this.getRunway();
+            if (window.KovaShop) window.KovaShop.setDepartment(dept, { animate: true });
+            this.setActiveDeptNav(dept);
+            if ((dept === 'women' || dept === 'men') && rw && typeof rw.setEdit === 'function') {
+              rw.setEdit(dept, 0);
+              const sec = document.getElementById('runway');
+              if (sec) sec.scrollIntoView({ behavior, block: 'start' });
+            } else {
+              const sec = document.getElementById('shop');
+              if (sec) sec.scrollIntoView({ behavior, block: 'start' });
+            }
+          });
+          return;
+        }
+
+        const navLink = e.target.closest('[data-mobile-nav]');
+        if (navLink) {
+          e.preventDefault();
+          const action = navLink.dataset.mobileNav;
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const behavior = reduced ? 'auto' : 'smooth';
+          closeNav(() => {
+            if (action === 'lookbook') {
+              this.openLookbook();
+            } else if (action === 'shop') {
+              this.setActiveDeptNav(null);
+              if (window.KovaShop) window.KovaShop.setDepartment('all', { animate: true });
+              const sec = document.getElementById('shop');
+              if (sec) sec.scrollIntoView({ behavior, block: 'start' });
+            } else {
+              const sec = document.getElementById(action);
+              if (sec) sec.scrollIntoView({ behavior, block: 'start' });
+            }
+          });
+        }
+      });
+
+      window.addEventListener(
+        'resize',
+        () => {
+          if (window.innerWidth > 959 && this.mobileNavDialog.open) {
+            closeNav();
+          }
+        },
+        { passive: true }
+      );
     }
 
     bindNav() {
@@ -2099,6 +2256,12 @@
             if (sec) sec.scrollIntoView({ behavior, block: 'start' });
           } else if (action === 'lookbook') {
             this.openLookbook();
+          } else if (action === 'craft') {
+            const sec = document.getElementById('craft');
+            if (sec) sec.scrollIntoView({ behavior, block: 'start' });
+          } else if (action === 'faq') {
+            const sec = document.getElementById('faq');
+            if (sec) sec.scrollIntoView({ behavior, block: 'start' });
           } else if (action === 'about') {
             this.setActiveNav('about');
             const sec = document.getElementById('about');
@@ -2313,6 +2476,40 @@
 
       document.getElementById('qv-price').textContent = MONEY.format(item.price);
       document.getElementById('qv-desc').textContent = item.description;
+      const modelFitEl = document.getElementById('qv-model-fit');
+      if (modelFitEl) {
+        modelFitEl.textContent = item.modelFit || '';
+        modelFitEl.hidden = !item.modelFit;
+      }
+
+      // Render sibling colorway switcher if item shares a silhouette family
+      const cwWrap = document.getElementById('qv-colorways');
+      if (cwWrap) {
+        const siblings = item.colorwayGroup
+          ? this.bag.catalog.items.filter((it) => it.colorwayGroup === item.colorwayGroup)
+          : [];
+        if (siblings.length > 1) {
+          cwWrap.hidden = false;
+          cwWrap.innerHTML = `<span class="qv-colorways__label">Finish: <strong>${item.colorName || ''}</strong></span><div class="qv-colorways__list"></div>`;
+          const list = cwWrap.querySelector('.qv-colorways__list');
+          siblings.forEach((sib) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'qv-swatch' + (sib.id === item.id ? ' is-active' : '');
+            btn.setAttribute('aria-pressed', sib.id === item.id ? 'true' : 'false');
+            btn.setAttribute('aria-label', `Switch to ${sib.name} (${sib.colorName || ''})`);
+            btn.innerHTML = `<span class="qv-swatch__dot" style="background:${sib.swatch || '#151413'}" aria-hidden="true"></span><span>${sib.colorName || sib.name}</span>`;
+            if (sib.id !== item.id) {
+              btn.addEventListener('click', () => this.openQuickView(sib.id));
+            }
+            list.appendChild(btn);
+          });
+        } else {
+          cwWrap.hidden = true;
+          cwWrap.innerHTML = '';
+        }
+      }
+
       document.getElementById('qv-legend').textContent = item.optionName;
       const accFit = document.getElementById('qv-acc-fit');
       if (accFit) accFit.textContent = item.fit || '';
@@ -2433,11 +2630,13 @@
       setView(0);
       this.qvDialog.classList.remove('is-closing');
       delete this.qvDialog.dataset.closing;
-      this.qvDialog.showModal();
+      if (!this.qvDialog.open) this.qvDialog.showModal();
       const splitEl = this.qvDialog.querySelector('.qv-split');
       const specScroll = this.qvDialog.querySelector('.qv-spec__scroll');
       if (splitEl) splitEl.scrollTop = 0;
       if (specScroll) specScroll.scrollTop = 0;
+      if (thumbsEl) thumbsEl.scrollLeft = 0;
+      if (this._syncQvThumbArrows) requestAnimationFrame(() => this._syncQvThumbArrows());
     }
   }
 
@@ -2481,6 +2680,7 @@
       this.panelEl = this.querySelector('.rw__panel');
       this.liveEl = this.querySelector('[data-rw-live]');
       this.piecesEl = this.querySelector('[data-rw-pieces]');
+      this.counterEl = this.querySelector('[data-rw-counter]');
       this.autoBtn = this.querySelector('[data-rw-auto]');
       this.cursorEl = this.querySelector('[data-rw-cursor]');
       this.lbEl = this.querySelector('[data-rw-lb]');
@@ -3078,6 +3278,9 @@
       this.updateBodyAccessibility();
 
       this.style.setProperty('--rw-progress', ((nextIdx + 1) / this.n).toFixed(3));
+      if (this.counterEl) {
+        this.counterEl.textContent = `${String(nextIdx + 1).padStart(2, '0')} / ${String(this.n).padStart(2, '0')}`;
+      }
 
       if (silent) {
         this.ticks.forEach((t, j) => {
@@ -3214,6 +3417,7 @@
                 <span class="rw__type">${esc(item.vendor)}</span>
                 <a class="rw__name" href="#product-${esc(item.id)}" data-quick-view="${esc(item.id)}">${esc(item.name)}</a>
                 <span class="rw__price"><span>${MONEY.format(item.price)}</span></span>
+                ${item.modelFit ? `<span class="rw__fit-note">${esc(item.modelFit)}</span>` : ''}
               </div>
               <button type="button" class="rw__add" data-rw-add aria-expanded="false" aria-controls="${pickerId}" aria-label="Add to bag: ${esc(item.name)}" data-added-label="Added to bag: ${esc(item.name)}">
                 <svg class="rw__add-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
@@ -3405,6 +3609,7 @@
       this.classList.toggle('is-playing', this.playing);
       if (this.autoBtn) {
         this.autoBtn.setAttribute('aria-pressed', this.playing ? 'true' : 'false');
+        this.autoBtn.setAttribute('aria-label', this.playing ? 'Pause autoplay' : 'Play autoplay');
       }
       clearTimeout(this.autoTimer);
       if (this.playing) this.restartAutoplayBar();
@@ -3887,6 +4092,7 @@
 
       this.zoomed = true;
       this.classList.add('rw--zoom');
+      if (this.isMobile) document.documentElement.classList.add('kova-lb-locked');
       this.lbEl.setAttribute('aria-hidden', 'false');
       if (this.cursorEl) this.cursorEl.classList.remove('is-on', 'is-link', 'is-view');
       if (this.lbCloseBtn) this.lbCloseBtn.focus({ preventScroll: true });
@@ -3913,6 +4119,7 @@
 
       this.zoomed = false;
       this.classList.remove('rw--zoom');
+      document.documentElement.classList.remove('kova-lb-locked');
       this.lbEl.setAttribute('aria-hidden', 'true');
       this.clearHot();
 
@@ -3973,10 +4180,21 @@
     }
 
     initPickers() {
+      const itemMap = this.bag && this.bag.catalog && this.bag.catalog.itemMap;
       this.querySelectorAll('[data-rw-card]').forEach((card) => {
         const picker = card.querySelector('[data-rw-picker]');
-        if (!picker) return;
-        this.syncPickerOptions(card, picker, false);
+        if (picker) this.syncPickerOptions(card, picker, false);
+        // Enrich static cards with model fit context if not already present
+        if (itemMap && card.dataset.productId) {
+          const info = card.querySelector('.rw__info');
+          const item = itemMap.get(card.dataset.productId);
+          if (info && item && item.modelFit && !info.querySelector('.rw__fit-note')) {
+            const note = document.createElement('span');
+            note.className = 'rw__fit-note';
+            note.textContent = item.modelFit;
+            info.appendChild(note);
+          }
+        }
       });
     }
 
@@ -4191,6 +4409,36 @@
       }
     }
 
+    syncWithBag() {
+      if (!this.bag || !this.panels) return;
+      const inBagProducts = new Set();
+      for (const e of this.bag.entries) {
+        const rec = this.bag.catalog.variantMap.get(e.id);
+        if (rec && e.quantity > 0) inBagProducts.add(rec.item.id);
+      }
+      this.panels.forEach((panel) => {
+        const cards = Array.from(panel.querySelectorAll('[data-rw-card]'));
+        cards.forEach((card) => {
+          const pid = card.dataset.productId;
+          const present = pid && inBagProducts.has(pid);
+          if (!present && card.classList.contains('is-added')) {
+            card.classList.remove('is-added', 'is-loading');
+            delete card.dataset.touched;
+            const addBtn = card.querySelector('[data-rw-add]');
+            if (addBtn) {
+              addBtn.setAttribute('aria-expanded', 'false');
+              addBtn.setAttribute('aria-label', `Add to bag: ${card.dataset.title || ''}`);
+            }
+          }
+        });
+        if (cards.length > 0 && cards.every((c) => c.classList.contains('is-added'))) {
+          panel.classList.add('is-complete');
+        } else {
+          panel.classList.remove('is-complete');
+        }
+      });
+    }
+
     resetAddedStates() {
       this.dockAllSheets();
       this.panels.forEach((panel) => {
@@ -4240,56 +4488,168 @@
       }
     }
 
+    ensureBundleModal() {
+      if (this._bundleBound) return document.getElementById('bundle-dialog');
+      const dlg = document.getElementById('bundle-dialog');
+      if (!dlg) return null;
+      this._bundleBound = true;
+
+      dlg.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeAnimatedDialog(dlg);
+      });
+      dlg.addEventListener('click', (e) => {
+        if (e.target.closest('[data-dialog-close]')) {
+          closeAnimatedDialog(dlg);
+          return;
+        }
+        if (e.target === dlg) {
+          const rect = dlg.getBoundingClientRect();
+          const inside =
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom;
+          if (!inside) closeAnimatedDialog(dlg);
+        }
+      });
+
+      const confirmBtn = document.getElementById('bundle-dialog-confirm');
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', async () => {
+          const state = this._bundleState;
+          if (!state || confirmBtn.disabled) return;
+          const body = document.getElementById('bundle-dialog-body');
+          const toAdd = [];
+          const addedCards = [];
+
+          state.cards.forEach((card, idx) => {
+            if (card.classList.contains('is-added')) return;
+            const checked = body && body.querySelector(`input[name="bundle-opt-${idx}"]:checked`);
+            const vid = checked ? Number(checked.value) : Number(card.dataset.selected || 0);
+            if (vid) {
+              toAdd.push({ id: vid, quantity: 1 });
+              addedCards.push(card);
+            }
+          });
+
+          if (toAdd.length === 0) {
+            closeAnimatedDialog(dlg);
+            return;
+          }
+
+          confirmBtn.disabled = true;
+          try {
+            await this.bag.add(toAdd);
+            addedCards.forEach((card) => {
+              card.dataset.touched = '1';
+              this.markCardAdded(card);
+            });
+            closeAnimatedDialog(dlg);
+          } catch {
+            this.bag.toast(this.msgError);
+          } finally {
+            confirmBtn.disabled = false;
+          }
+        });
+      }
+
+      return dlg;
+    }
+
     async addFullLook(panel, ctaBtn) {
       if (panel.classList.contains('is-complete') || ctaBtn.classList.contains('is-loading')) {
         return;
       }
+      this.engage();
       const msgEl = panel.querySelector('[data-rw-msg]');
       if (msgEl) msgEl.textContent = '';
 
-      const cards = Array.from(panel.querySelectorAll('[data-rw-card]')).filter(
-        (c) => !c.classList.contains('is-added')
-      );
-      if (cards.length === 0) return;
+      const allCards = Array.from(panel.querySelectorAll('[data-rw-card]'));
+      const remaining = allCards.filter((c) => !c.classList.contains('is-added'));
+      if (remaining.length === 0) return;
 
-      const ready = [];
-      const pending = [];
+      const dlg = this.ensureBundleModal();
+      const body = document.getElementById('bundle-dialog-body');
+      const titleEl = document.getElementById('bundle-dialog-title');
+      const kickerEl = document.getElementById('bundle-dialog-kicker');
+      const origEl = document.getElementById('bundle-dialog-orig');
+      const totalEl = document.getElementById('bundle-dialog-total');
+      const savingsEl = document.getElementById('bundle-dialog-savings');
+      const ctaLabelEl = document.getElementById('bundle-dialog-cta-label');
 
-      for (const card of cards) {
-        const directId = card.dataset.variantId ? Number(card.dataset.variantId) : 0;
-        const selectedId = card.dataset.selected ? Number(card.dataset.selected) : 0;
-        if (directId) ready.push({ card, id: directId });
-        else if (card.dataset.touched === '1' && selectedId) ready.push({ card, id: selectedId });
-        else pending.push(card);
+      if (!dlg || !body) return;
+
+      const hero = this.heroes[this.index];
+      const lookName = (hero && hero.dataset.name) || 'Runway Look';
+      const editLabel = this.edit === 'women' ? 'Women' : 'Men';
+      const lookNum = String(this.index + 1).padStart(2, '0');
+      if (kickerEl) kickerEl.textContent = `${editLabel} Look ${lookNum} · 10% Bundle`;
+      if (titleEl) titleEl.textContent = lookName;
+
+      const itemMap = this.bag.catalog.itemMap;
+      let sum = 0;
+      body.innerHTML = '';
+
+      allCards.forEach((card, idx) => {
+        const pid = card.dataset.productId;
+        const item = itemMap.get(pid);
+        if (!item) return;
+        sum += item.price;
+
+        const isAdded = card.classList.contains('is-added');
+        const currentSelected = Number(card.dataset.selected || (item.variants[0] && item.variants[0].id));
+
+        const row = document.createElement('div');
+        row.className = 'bundle-row' + (isAdded ? ' is-added' : '');
+
+        const pillsHtml = item.variants
+          .map((v) => {
+            const checked = v.id === currentSelected ? ' checked' : '';
+            const disabled = !v.a || isAdded ? ' disabled' : '';
+            return `<label class="rw__pill${v.a ? '' : ' is-unavailable'}"><input type="radio" name="bundle-opt-${idx}" value="${v.id}"${checked}${disabled}><span class="rw__pill-label">${v.o[0]}</span></label>`;
+          })
+          .join('');
+
+        row.innerHTML = `
+          <div class="bundle-row__top">
+            <img class="bundle-row__thumb" src="${item.image}" width="72" height="90" alt="">
+            <div class="bundle-row__meta">
+              <span class="bundle-row__num">0${idx + 1} · ${item.vendor}</span>
+              <strong class="bundle-row__name">${item.name}</strong>
+              <span class="bundle-row__sub">${MONEY.format(item.price)}${item.modelFit ? ` · ${item.modelFit}` : ''}</span>
+            </div>
+            ${isAdded ? '<span class="bundle-row__badge">In bag</span>' : ''}
+          </div>
+          ${
+            isAdded
+              ? ''
+              : `<fieldset class="rw__opt bundle-row__opt">
+                  <legend class="rw__opt-name">${item.optionName}</legend>
+                  <div class="rw__pills">${pillsHtml}</div>
+                </fieldset>`
+          }
+        `;
+        body.appendChild(row);
+      });
+
+      const discount = Math.round(sum * 0.1 * 100) / 100;
+      const finalTotal = Math.round((sum - discount) * 100) / 100;
+      if (origEl) origEl.textContent = MONEY.format(sum);
+      if (totalEl) totalEl.textContent = MONEY.format(finalTotal);
+      if (savingsEl) savingsEl.textContent = `Save ${MONEY.format(discount)} (10% full-look bundle)`;
+      if (ctaLabelEl) {
+        ctaLabelEl.textContent =
+          remaining.length === allCards.length
+            ? `Add full look to bag — ${MONEY.format(finalTotal)}`
+            : `Add remaining ${remaining.length} piece${remaining.length > 1 ? 's' : ''} — ${MONEY.format(finalTotal)}`;
       }
 
-      if (ready.length > 0) {
-        ctaBtn.classList.add('is-loading');
-        ready.forEach(({ card }) => card.classList.add('is-loading'));
-        try {
-          await new Promise((r) => setTimeout(r, this.reducedMotion ? 0 : 300));
-          await this.bag.add(ready.map(({ id }) => ({ id, quantity: 1 })));
-          ready.forEach(({ card }) => this.markCardAdded(card));
-        } catch {
-          ready.forEach(({ card }) => card.classList.remove('is-loading'));
-          if (msgEl) msgEl.textContent = this.msgError;
-        } finally {
-          ctaBtn.classList.remove('is-loading');
-        }
-      }
-
-      if (pending.length > 0) {
-        if (this.isMobile) {
-          this.openPicker(pending[0]);
-        } else {
-          pending.forEach((c) => {
-            if (!c.classList.contains('is-picking')) this.openPicker(c);
-          });
-          this.revealCard(pending[0]);
-        }
-        const titles = pending.map((c) => c.dataset.title || 'item').join(', ');
-        if (msgEl) msgEl.textContent = this.msgChoose.replace('[items]', titles);
-      }
+      this._bundleState = { panel, cards: allCards };
+      dlg.classList.remove('is-closing');
+      delete dlg.dataset.closing;
+      dlg.showModal();
+      body.scrollTop = 0;
     }
   }
 

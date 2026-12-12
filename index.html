@@ -21,11 +21,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/kova-campaign-hero.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp">
+  <link rel="preload" as="image" href="assets/model-m-1.webp">
   <script>try{if(localStorage.getItem('kova-theme-v1')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header shopify-section-group-header-group">
     <a href="#hero" class="brand" data-nav="home" aria-label="KOVA Home">
       <img src="assets/kova-logo.svg" width="68" height="24" alt="KOVA">
@@ -56,10 +57,15 @@
         </svg>
         <span data-cart-count>0</span>
       </button>
+      <button type="button" id="open-mobile-nav" class="mobile-nav-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- ==================================================================
          SECTION 1: EDITORIAL CAMPAIGN HERO
          ================================================================== -->
@@ -120,12 +126,6 @@
           </figure>
         </div>
       </div>
-
-      <div class="hero__bar">
-        <span>14 Modular Looks · Women &amp; Men</span>
-        <span>Bundle Any Look &amp; Save 10%</span>
-        <a href="#runway" class="hero__bar-link" data-nav="runway">Scroll to Interactive 3D Runway ↓</a>
-      </div>
     </section>
 
     <!-- ==================================================================
@@ -179,13 +179,13 @@
                 aria-roledescription="carousel"
                 aria-label="Try the Look. — use arrow keys or swipe to change look"
               >
-                <!-- 6 Queue Bodies (cloned to 12 in JS) -->
+                <!-- 7 Queue Bodies (cloned to 14 in JS) -->
                 <div class="rw__actors" data-rw-actors>
                   <div class="rw__model" data-rw-model data-index="0" aria-hidden="true">
                     <span class="rw__shadow" aria-hidden="true"></span>
                     <div class="rw__figure" style="--rw-ar:0.5625">
                       <div class="rw__art">
-                        <img src="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-1.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="The City Edit">
+                        <img src="assets/model-m-1.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="The City Edit">
                         <button type="button" class="rw__hit" data-rw-go="0" aria-label="Look 1: The City Edit" tabindex="-1"></button>
                       </div>
                     </div>
@@ -195,7 +195,7 @@
                     <span class="rw__shadow" aria-hidden="true"></span>
                     <div class="rw__figure" style="--rw-ar:0.5625">
                       <div class="rw__art">
-                        <img src="https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-5.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Gallery Opening">
+                        <img src="assets/model-m-2.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Gallery Opening">
                         <button type="button" class="rw__hit" data-rw-go="1" aria-label="Look 2: Gallery Opening" tabindex="-1"></button>
                       </div>
                     </div>
@@ -205,7 +205,7 @@
                     <span class="rw__shadow" aria-hidden="true"></span>
                     <div class="rw__figure" style="--rw-ar:0.5625">
                       <div class="rw__art">
-                        <img src="https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-4.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Olive Study">
+                        <img src="assets/model-m-3.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Olive Study">
                         <button type="button" class="rw__hit" data-rw-go="2" aria-label="Look 3: Olive Study" tabindex="-1"></button>
                       </div>
                     </div>
@@ -215,7 +215,7 @@
                     <span class="rw__shadow" aria-hidden="true"></span>
                     <div class="rw__figure" style="--rw-ar:0.5625">
                       <div class="rw__art">
-                        <img src="https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-6.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="After Hours">
+                        <img src="assets/model-m-4.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="After Hours">
                         <button type="button" class="rw__hit" data-rw-go="3" aria-label="Look 4: After Hours" tabindex="-1"></button>
                       </div>
                     </div>
@@ -225,7 +225,7 @@
                     <span class="rw__shadow" aria-hidden="true"></span>
                     <div class="rw__figure" style="--rw-ar:0.5625">
                       <div class="rw__art">
-                        <img src="https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-3.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Autumn Layer">
+                        <img src="assets/model-m-5.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Autumn Layer">
                         <button type="button" class="rw__hit" data-rw-go="4" aria-label="Look 5: Autumn Layer" tabindex="-1"></button>
                       </div>
                     </div>
@@ -235,7 +235,7 @@
                     <span class="rw__shadow" aria-hidden="true"></span>
                     <div class="rw__figure" style="--rw-ar:0.5625">
                       <div class="rw__art">
-                        <img src="https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-2.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Studio Day">
+                        <img src="assets/model-m-6.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Studio Day">
                         <button type="button" class="rw__hit" data-rw-go="5" aria-label="Look 6: Studio Day" tabindex="-1"></button>
                       </div>
                     </div>
@@ -252,15 +252,15 @@
                   </div>
                 </div>
 
-                <!-- 6 Heroes (Anatomically aligned Top -> Mid -> Footwear pins) -->
+                <!-- 7 Heroes (Anatomically aligned Top -> Mid -> Footwear pins) -->
                 <div class="rw__heroes" data-rw-heroes>
                   <!-- Hero 0 -->
-                  <div class="rw__hero is-on" data-rw-hero data-index="0" data-name="The City Edit" data-label="Look 1: The City Edit" data-probe="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp">
+                  <div class="rw__hero is-on" data-rw-hero data-index="0" data-name="The City Edit" data-label="Look 1: The City Edit" data-probe="assets/model-m-1.webp">
                     <div class="rw__morph">
                       <span class="rw__shadow" aria-hidden="true"></span>
                       <div class="rw__figure" style="--rw-ar:0.5625">
                         <div class="rw__art">
-                          <img src="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-1.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="The City Edit">
+                          <img src="assets/model-m-1.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="The City Edit">
                           <button type="button" class="rw__zoom" data-rw-zoom aria-label="View look: The City Edit" tabindex="0"></button>
                           <div class="rw__pins">
                             <button type="button" class="rw__pin" data-rw-pin="1" data-tip="Charcoal Ribbed Knit" style="left:48%;top:30%;--pi:1" aria-label="1: Charcoal Ribbed Knit" tabindex="-1"><span class="rw__pin-dot">1</span></button>
@@ -273,12 +273,12 @@
                   </div>
 
                   <!-- Hero 1 -->
-                  <div class="rw__hero" data-rw-hero data-index="1" data-name="Gallery Opening" data-label="Look 2: Gallery Opening" data-probe="https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp" aria-hidden="true">
+                  <div class="rw__hero" data-rw-hero data-index="1" data-name="Gallery Opening" data-label="Look 2: Gallery Opening" data-probe="assets/model-m-2.webp" aria-hidden="true">
                     <div class="rw__morph">
                       <span class="rw__shadow" aria-hidden="true"></span>
                       <div class="rw__figure" style="--rw-ar:0.5625">
                         <div class="rw__art">
-                          <img src="https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-5.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Gallery Opening">
+                          <img src="assets/model-m-2.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Gallery Opening">
                           <button type="button" class="rw__zoom" data-rw-zoom aria-label="View look: Gallery Opening" tabindex="-1"></button>
                           <div class="rw__pins">
                             <button type="button" class="rw__pin" data-rw-pin="1" data-tip="Boxy Heavyweight Tee — White" style="left:50%;top:30%;--pi:1" aria-label="1: Boxy Heavyweight Tee — White" tabindex="-1"><span class="rw__pin-dot">1</span></button>
@@ -291,12 +291,12 @@
                   </div>
 
                   <!-- Hero 2 -->
-                  <div class="rw__hero" data-rw-hero data-index="2" data-name="Olive Study" data-label="Look 3: Olive Study" data-probe="https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp" aria-hidden="true">
+                  <div class="rw__hero" data-rw-hero data-index="2" data-name="Olive Study" data-label="Look 3: Olive Study" data-probe="assets/model-m-3.webp" aria-hidden="true">
                     <div class="rw__morph">
                       <span class="rw__shadow" aria-hidden="true"></span>
                       <div class="rw__figure" style="--rw-ar:0.5625">
                         <div class="rw__art">
-                          <img src="https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-4.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Olive Study">
+                          <img src="assets/model-m-3.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Olive Study">
                           <button type="button" class="rw__zoom" data-rw-zoom aria-label="View look: Olive Study" tabindex="-1"></button>
                           <div class="rw__pins">
                             <button type="button" class="rw__pin" data-rw-pin="1" data-tip="Olive Ribbed Knit" style="left:48%;top:30%;--pi:1" aria-label="1: Olive Ribbed Knit" tabindex="-1"><span class="rw__pin-dot">1</span></button>
@@ -309,12 +309,12 @@
                   </div>
 
                   <!-- Hero 3 -->
-                  <div class="rw__hero" data-rw-hero data-index="3" data-name="After Hours" data-label="Look 4: After Hours" data-probe="https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp" aria-hidden="true">
+                  <div class="rw__hero" data-rw-hero data-index="3" data-name="After Hours" data-label="Look 4: After Hours" data-probe="assets/model-m-4.webp" aria-hidden="true">
                     <div class="rw__morph">
                       <span class="rw__shadow" aria-hidden="true"></span>
                       <div class="rw__figure" style="--rw-ar:0.5625">
                         <div class="rw__art">
-                          <img src="https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-6.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="After Hours">
+                          <img src="assets/model-m-4.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="After Hours">
                           <button type="button" class="rw__zoom" data-rw-zoom aria-label="View look: After Hours" tabindex="-1"></button>
                           <div class="rw__pins">
                             <button type="button" class="rw__pin" data-rw-pin="1" data-tip="Boxy Heavyweight Tee — Noir" style="left:49%;top:30%;--pi:1" aria-label="1: Boxy Heavyweight Tee — Noir" tabindex="-1"><span class="rw__pin-dot">1</span></button>
@@ -327,12 +327,12 @@
                   </div>
 
                   <!-- Hero 4 -->
-                  <div class="rw__hero" data-rw-hero data-index="4" data-name="Autumn Layer" data-label="Look 5: Autumn Layer" data-probe="https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp" aria-hidden="true">
+                  <div class="rw__hero" data-rw-hero data-index="4" data-name="Autumn Layer" data-label="Look 5: Autumn Layer" data-probe="assets/model-m-5.webp" aria-hidden="true">
                     <div class="rw__morph">
                       <span class="rw__shadow" aria-hidden="true"></span>
                       <div class="rw__figure" style="--rw-ar:0.5625">
                         <div class="rw__art">
-                          <img src="https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-3.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Autumn Layer">
+                          <img src="assets/model-m-5.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Autumn Layer">
                           <button type="button" class="rw__zoom" data-rw-zoom aria-label="View look: Autumn Layer" tabindex="-1"></button>
                           <div class="rw__pins">
                             <button type="button" class="rw__pin" data-rw-pin="1" data-tip="Rust Ribbed Knit" style="left:49%;top:30%;--pi:1" aria-label="1: Rust Ribbed Knit" tabindex="-1"><span class="rw__pin-dot">1</span></button>
@@ -345,12 +345,12 @@
                   </div>
 
                   <!-- Hero 5 -->
-                  <div class="rw__hero" data-rw-hero data-index="5" data-name="Studio Day" data-label="Look 6: Studio Day" data-probe="https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp" aria-hidden="true">
+                  <div class="rw__hero" data-rw-hero data-index="5" data-name="Studio Day" data-label="Look 6: Studio Day" data-probe="assets/model-m-6.webp" aria-hidden="true">
                     <div class="rw__morph">
                       <span class="rw__shadow" aria-hidden="true"></span>
                       <div class="rw__figure" style="--rw-ar:0.5625">
                         <div class="rw__art">
-                          <img src="https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp" srcset="https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp 640w, https://reel-ref-try-the-look.vercel.app/assets/original-look-2.webp 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="1100" height="1956" draggable="false" data-model-image alt="Studio Day">
+                          <img src="assets/model-m-6.webp" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px" loading="eager" decoding="async" width="640" height="1138" draggable="false" data-model-image alt="Studio Day">
                           <button type="button" class="rw__zoom" data-rw-zoom aria-label="View look: Studio Day" tabindex="-1"></button>
                           <div class="rw__pins">
                             <button type="button" class="rw__pin" data-rw-pin="1" data-tip="Heather 520gsm Crewneck" style="left:50%;top:30%;--pi:1" aria-label="1: Heather 520gsm Crewneck" tabindex="-1"><span class="rw__pin-dot">1</span></button>
@@ -434,7 +434,9 @@
                   </button>
                 </div>
 
-                <button type="button" class="rw__icon rw__auto" data-rw-auto aria-pressed="false" aria-label="Autoplay">
+                <span class="rw__mobile-counter" data-rw-counter aria-live="polite">01 / 07</span>
+
+                <button type="button" class="rw__icon rw__auto" data-rw-auto aria-pressed="false" aria-label="Play autoplay">
                   <svg class="rw__auto-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M7 4.5v15l12.5-7.5z"/>
                   </svg>
@@ -1671,127 +1673,109 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 4: ASYMMETRIC CRAFTSMANSHIP INDEX (38/62 Hairline Ledger)
+         SECTION 4: UNIFIED STUDIO CRAFT & PATTERN DOSSIER
          ================================================================== -->
     <section id="craft" class="craft" aria-labelledby="craft-title">
       <div class="craft__inner craft__split">
         <div class="craft__head">
-          <span class="shop__eyebrow">KOVA Standard — Material Study</span>
+          <span class="shop__eyebrow">KOVA Standard — Material &amp; Pattern Study</span>
           <h2 id="craft-title" class="craft__title">Built to outlast seasons.</h2>
-          <p class="craft__sub">Engineered in small studio batches with custom-milled heavyweight textiles and zero decorative noise.</p>
+          <p class="craft__sub">Custom-milled heavyweight textiles and architectural blocks calibrated in small studio batches to pair across all fourteen runway looks.</p>
         </div>
 
-        <div class="craft__grid" id="craft-grid">
-          <div class="craft__hover-bg" id="craft-hover-bg" aria-hidden="true"></div>
+        <div class="craft__stack">
+          <div class="craft__grid" id="craft-grid">
+            <div class="craft__hover-bg" id="craft-hover-bg" aria-hidden="true"></div>
 
-          <article class="craft__card" tabindex="0">
-            <span class="craft__num">01</span>
-            <div class="craft__copy">
-              <h3>520gsm Heavyweight Fleece</h3>
-              <p>Custom-milled loopback cotton knitted for crisp architectural drape that holds its boxy volume wash after wash.</p>
-            </div>
-          </article>
-
-          <article class="craft__card" tabindex="0">
-            <span class="craft__num">02</span>
-            <div class="craft__copy">
-              <h3>Small-Batch Capsule Runs</h3>
-              <p>Produced in numbered studio batches with zero seasonal markdown clutter—each piece pairs across all six looks.</p>
-            </div>
-          </article>
-
-          <article class="craft__card" tabindex="0">
-            <span class="craft__num">03</span>
-            <div class="craft__copy">
-              <h3>Lifetime Stitching Care</h3>
-              <p>Complimentary hemming, cuff reinforcement, and sole cleaning within two years on every Capsule 01 garment and shoe.</p>
-            </div>
-          </article>
-
-          <article class="craft__card" tabindex="0">
-            <span class="craft__num">04</span>
-            <div class="craft__copy">
-              <h3>Plastic-Free Archive Pack</h3>
-              <p>Delivered in reusable unbleached cotton dust bags and rigid recycled studio boxes built for long-term wardrobe storage.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 5: ART-DIRECTED STUDIO PATTERN NOTES DOSSIER (34/66 Asymmetric)
-         ================================================================== -->
-    <section id="reviews" class="reviews" aria-labelledby="reviews-title">
-      <div class="reviews__inner">
-        <div class="reviews__split">
-          <div class="reviews__head">
-            <span class="shop__eyebrow">Pattern &amp; Fit Study</span>
-            <h2 id="reviews-title" class="reviews__title">Built to layer.</h2>
-            <p class="reviews__sub">Construction notes from the KOVA pattern room covering footwear lasts, 14oz wide denim drape, and 5-gauge knit proportions.</p>
-            <dl class="reviews__index-meta">
-              <div>
-                <dt>Archive</dt>
-                <dd>Capsule 01 Pattern Log</dd>
+            <article class="craft__card" tabindex="0">
+              <span class="craft__num">01</span>
+              <div class="craft__copy">
+                <h3>520gsm Heavyweight Fleece</h3>
+                <p>Custom-milled loopback cotton knitted for crisp architectural drape that holds its boxy volume wash after wash.</p>
               </div>
-              <div>
-                <dt>Studies</dt>
-                <dd>03 Core Silhouettes</dd>
+            </article>
+
+            <article class="craft__card" tabindex="0">
+              <span class="craft__num">02</span>
+              <div class="craft__copy">
+                <h3>Small-Batch Capsule Runs</h3>
+                <p>Produced in numbered studio batches with zero seasonal markdown clutter—each piece pairs across all fourteen looks.</p>
               </div>
-            </dl>
+            </article>
+
+            <article class="craft__card" tabindex="0">
+              <span class="craft__num">03</span>
+              <div class="craft__copy">
+                <h3>Lifetime Stitching Care</h3>
+                <p>Complimentary hemming, cuff reinforcement, and sole cleaning within two years on every Capsule 01 garment and shoe.</p>
+              </div>
+            </article>
+
+            <article class="craft__card" tabindex="0">
+              <span class="craft__num">04</span>
+              <div class="craft__copy">
+                <h3>Plastic-Free Archive Pack</h3>
+                <p>Delivered in reusable unbleached cotton dust bags and rigid recycled studio boxes built for long-term wardrobe storage.</p>
+              </div>
+            </article>
           </div>
 
-          <div class="reviews__ledger">
-            <article class="review-entry">
-              <button type="button" class="review-entry__thumb" data-quick-view="kova-low-01" aria-label="Inspect KOVA Low 01">
-                <img src="assets/kova-low-01.jpg" width="160" height="200" loading="lazy" decoding="async" alt="KOVA Low 01 studio profile">
-              </button>
-              <div class="review-entry__body">
-                <div class="review-entry__top">
-                  <span class="review-card__slot">01 · Footwear</span>
-                  <span class="review-entry__piece">KOVA Low 01</span>
+          <div id="reviews" class="craft__patterns" aria-label="Core silhouette pattern notes">
+            <div class="craft__patterns-head">
+              <span class="shop__eyebrow">Pattern &amp; Fit Log — 03 Core Blocks</span>
+            </div>
+            <div class="reviews__ledger">
+              <article class="review-entry">
+                <button type="button" class="review-entry__thumb" data-quick-view="kova-low-01" aria-label="Inspect KOVA Low 01">
+                  <img src="assets/kova-low-01.jpg" width="160" height="200" loading="lazy" decoding="async" alt="KOVA Low 01 studio profile">
+                </button>
+                <div class="review-entry__body">
+                  <div class="review-entry__top">
+                    <span class="review-card__slot">01 · Footwear</span>
+                    <span class="review-entry__piece">KOVA Low 01</span>
+                  </div>
+                  <p class="review-card__quote">Sculpted on a low-profile Italian cupsole with stone-grey suede overlays calibrated to sit cleanly beneath wide hems.</p>
+                  <div class="review-entry__meta">
+                    <span class="review-card__author">KOVA Footwear Studio · Last 01</span>
+                    <button type="button" class="review-card__item" data-quick-view="kova-low-01">Inspect piece →</button>
+                  </div>
                 </div>
-                <p class="review-card__quote">Sculpted on a low-profile Italian cupsole with stone-grey suede overlays and unbranded matte calfskin quarters calibrated to sit cleanly beneath wide hems.</p>
-                <div class="review-entry__meta">
-                  <span class="review-card__author">KOVA Footwear Studio · Last 01</span>
-                  <button type="button" class="review-card__item" data-quick-view="kova-low-01">Inspect piece →</button>
-                </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="review-entry">
-              <button type="button" class="review-entry__thumb" data-quick-view="denim-indigo" aria-label="Inspect Relaxed Indigo Wide Denim">
-                <img src="assets/kova-denim-indigo.jpg" width="160" height="200" loading="lazy" decoding="async" alt="Relaxed Indigo Wide Denim studio flat">
-              </button>
-              <div class="review-entry__body">
-                <div class="review-entry__top">
-                  <span class="review-card__slot">02 · Bottoms</span>
-                  <span class="review-entry__piece">Relaxed Indigo Wide Denim</span>
+              <article class="review-entry">
+                <button type="button" class="review-entry__thumb" data-quick-view="denim-indigo" aria-label="Inspect Relaxed Indigo Wide Denim">
+                  <img src="assets/kova-denim-indigo.jpg" width="160" height="200" loading="lazy" decoding="async" alt="Relaxed Indigo Wide Denim studio flat">
+                </button>
+                <div class="review-entry__body">
+                  <div class="review-entry__top">
+                    <span class="review-card__slot">02 · Bottoms</span>
+                    <span class="review-entry__piece">Relaxed Indigo Wide Denim</span>
+                  </div>
+                  <p class="review-card__quote">Cut from 14oz non-stretch cotton denim with a full wide-leg opening engineered for an effortless single break over low-top footwear.</p>
+                  <div class="review-entry__meta">
+                    <span class="review-card__author">KOVA Denim Workshop · Block 02</span>
+                    <button type="button" class="review-card__item" data-quick-view="denim-indigo">Inspect piece →</button>
+                  </div>
                 </div>
-                <p class="review-card__quote">Cut from 14oz non-stretch cotton denim with a relaxed mid-rise and full wide-leg opening engineered for an effortless single break over low-top footwear.</p>
-                <div class="review-entry__meta">
-                  <span class="review-card__author">KOVA Denim Workshop · Block 02</span>
-                  <button type="button" class="review-card__item" data-quick-view="denim-indigo">Inspect piece →</button>
-                </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="review-entry">
-              <button type="button" class="review-entry__thumb" data-quick-view="knit-charcoal" aria-label="Inspect Charcoal Ribbed Knit">
-                <img src="assets/kova-knit-charcoal.jpg" width="160" height="200" loading="lazy" decoding="async" alt="Charcoal Ribbed Knit studio flat">
-              </button>
-              <div class="review-entry__body">
-                <div class="review-entry__top">
-                  <span class="review-card__slot">03 · Knitwear</span>
-                  <span class="review-entry__piece">Charcoal Ribbed Knit</span>
+              <article class="review-entry">
+                <button type="button" class="review-entry__thumb" data-quick-view="knit-charcoal" aria-label="Inspect Charcoal Ribbed Knit">
+                  <img src="assets/kova-knit-charcoal.jpg" width="160" height="200" loading="lazy" decoding="async" alt="Charcoal Ribbed Knit studio flat">
+                </button>
+                <div class="review-entry__body">
+                  <div class="review-entry__top">
+                    <span class="review-card__slot">03 · Knitwear</span>
+                    <span class="review-entry__piece">Charcoal Ribbed Knit</span>
+                  </div>
+                  <p class="review-card__quote">Dense 5-gauge merino-cotton vertical rib with a cropped boxy hem and dropped shoulder seam that holds volume without stiffness.</p>
+                  <div class="review-entry__meta">
+                    <span class="review-card__author">KOVA Knitwear Archive · Block 03</span>
+                    <button type="button" class="review-card__item" data-quick-view="knit-charcoal">Inspect piece →</button>
+                  </div>
                 </div>
-                <p class="review-card__quote">Dense 5-gauge merino-cotton vertical rib with a cropped boxy hem and dropped shoulder seam that holds architectural volume without stiffness.</p>
-                <div class="review-entry__meta">
-                  <span class="review-card__author">KOVA Knitwear Archive · Block 03</span>
-                  <button type="button" class="review-card__item" data-quick-view="knit-charcoal">Inspect piece →</button>
-                </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -1824,8 +1808,8 @@
               <span class="about-spec-val">520gsm Fleece · 320gsm Jersey · Calfskin</span>
             </div>
             <div class="about-spec">
-              <span class="about-spec-label">Runway Engine</span>
-              <span class="about-spec-val">Critically Damped 3D Ring · FLIP Pin Lightbox</span>
+              <span class="about-spec-label">Atelier Care</span>
+              <span class="about-spec-val">Complimentary Hemming &amp; Cleaning</span>
             </div>
             <div class="about-spec">
               <span class="about-spec-label">Bundle System</span>
@@ -1860,7 +1844,7 @@
             </button>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
-                <p>Apparel is cut with a relaxed, boxy architectural drape—take your usual size for the intended runway silhouette, or size down one step for a closer shoulder fit. Footwear runs true to EU sizing (40–46).</p>
+                <p>Apparel is cut with a relaxed, boxy architectural drape—take your usual size for the intended runway silhouette, or size down one step for a closer shoulder fit. Footwear runs true to EU sizing (36–46).</p>
               </div>
             </div>
           </div>
@@ -1971,6 +1955,7 @@
           <li><a href="#shop" data-nav="shop">Shop All (19)</a></li>
           <li><a href="#lookbook" data-nav="lookbook">Lookbook Index</a></li>
           <li><a href="#about" data-nav="about">About KOVA</a></li>
+          <li><a href="#faq" data-nav="faq">FAQ</a></li>
         </ul>
       </div>
 
@@ -2190,7 +2175,15 @@
           <img id="qv-img" src="" alt="">
           <span class="qv-zoom-hint" id="qv-zoom-hint">Click to zoom</span>
         </div>
-        <div class="qv-thumbs" id="qv-thumbs" role="tablist" aria-label="Product views"></div>
+        <div class="qv-thumbs-wrap" id="qv-thumbs-wrap">
+          <button type="button" class="qv-thumbs-arrow qv-thumbs-arrow--prev" data-qv-thumbs-prev aria-label="Scroll product views left" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="qv-thumbs" id="qv-thumbs" role="tablist" aria-label="Product views"></div>
+          <button type="button" class="qv-thumbs-arrow qv-thumbs-arrow--next" data-qv-thumbs-next aria-label="Scroll product views right" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
         <div class="qv-runway-bar" id="qv-runway-bar" hidden>
           <span class="qv-runway-label" id="qv-runway-label"></span>
           <button type="button" id="qv-jump-runway" class="qv-runway-link">View on 3D Runway →</button>
@@ -2214,6 +2207,8 @@
 
         <div class="qv-spec__scroll">
           <p class="qv-desc" id="qv-desc"></p>
+          <p class="qv-model-fit" id="qv-model-fit" hidden></p>
+          <div class="qv-colorways" id="qv-colorways" hidden></div>
 
           <fieldset class="rw__opt qv-opt">
             <div class="qv-size-head">
@@ -2264,6 +2259,58 @@
           </div>
         </div>
       </div>
+    </div>
+  </dialog>
+
+  <!-- UNIFIED 3-PIECE "COMPLETE THE LOOK" BUNDLE SIZE PICKER -->
+  <dialog id="bundle-dialog" class="kova-dialog bundle-modal" aria-labelledby="bundle-dialog-title">
+    <div class="bundle-modal__head">
+      <div>
+        <span class="dialog-kicker" id="bundle-dialog-kicker">Complete the Look · 10% Bundle</span>
+        <h2 id="bundle-dialog-title" class="bundle-modal__title">Select Sizes</h2>
+      </div>
+      <button type="button" class="dialog-close bundle-modal__close" data-dialog-close aria-label="Close bundle size picker">×</button>
+    </div>
+    <div class="bundle-modal__body" id="bundle-dialog-body"></div>
+    <div class="bundle-modal__foot">
+      <div class="bundle-modal__summary">
+        <span class="bundle-modal__savings" id="bundle-dialog-savings">10% bundle savings applied</span>
+        <div class="bundle-modal__prices">
+          <s id="bundle-dialog-orig">₱0.00</s>
+          <strong id="bundle-dialog-total">₱0.00</strong>
+        </div>
+      </div>
+      <button type="button" class="rw__confirm bundle-modal__confirm" id="bundle-dialog-confirm">
+        <span id="bundle-dialog-cta-label">Add full look to bag</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- MOBILE & TABLET NAVIGATION DRAWER (<= 959px) -->
+  <dialog id="mobile-nav-dialog" class="kova-dialog mobile-nav-drawer" aria-labelledby="mobile-nav-title">
+    <div class="mobile-nav__head">
+      <div>
+        <span class="dialog-kicker">KOVA Studio</span>
+        <h2 id="mobile-nav-title" class="mobile-nav__title">Capsule 01</h2>
+      </div>
+      <button type="button" class="dialog-close mobile-nav__close" data-dialog-close aria-label="Close navigation menu">×</button>
+    </div>
+    <div class="mobile-nav__body">
+      <p class="mobile-nav__group-label">Departments</p>
+      <ul class="mobile-nav__list" role="list">
+        <li><a href="#runway" data-mobile-dept="women"><span>Women</span><span class="mobile-nav__meta">07 Looks</span></a></li>
+        <li><a href="#runway" data-mobile-dept="men"><span>Men</span><span class="mobile-nav__meta">07 Looks</span></a></li>
+        <li><a href="#shop" data-mobile-dept="unisex"><span>Unisex Core</span><span class="mobile-nav__meta">06 Pieces</span></a></li>
+      </ul>
+      <p class="mobile-nav__group-label">Explore</p>
+      <ul class="mobile-nav__list" role="list">
+        <li><a href="#runway" data-mobile-nav="runway"><span>3D Runway</span><span class="mobile-nav__meta">14 Looks</span></a></li>
+        <li><a href="#shop" data-mobile-nav="shop"><span>Shop All</span><span class="mobile-nav__meta">19 Pieces</span></a></li>
+        <li><a href="#lookbook" data-mobile-nav="lookbook"><span>Lookbook Index</span><span class="mobile-nav__meta">Contact Sheet</span></a></li>
+        <li><a href="#craft" data-mobile-nav="craft"><span>Craft &amp; Pattern</span><span class="mobile-nav__meta">Material Study</span></a></li>
+        <li><a href="#about" data-mobile-nav="about"><span>About KOVA</span><span class="mobile-nav__meta">Studio Notes</span></a></li>
+        <li><a href="#faq" data-mobile-nav="faq"><span>FAQ</span><span class="mobile-nav__meta">Sizing &amp; Care</span></a></li>
+      </ul>
     </div>
   </dialog>
 
