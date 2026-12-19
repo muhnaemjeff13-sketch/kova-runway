@@ -20,10 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/kova-campaign-hero.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/kova-campaign-hero.jpg?v=2" fetchpriority="high">
   <link rel="preload" as="image" href="assets/model-m-1.webp">
   <script>try{if(localStorage.getItem('kova-theme-v1')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="pdp.css?v=5">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -51,6 +52,12 @@
           <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
         </svg>
       </button>
+      <button type="button" id="open-saved" class="header-saved-btn" aria-label="Open saved items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span data-fav-count>0</span>
+      </button>
       <button type="button" id="open-bag" aria-label="Open styling bag">
         <svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
           <path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"/>
@@ -73,16 +80,13 @@
       <div class="hero__grid">
         <div class="hero__copy">
           <div class="hero__copy-top">
-            <span class="hero__eyebrow">Capsule 01 — Studio Study</span>
+            <span class="hero__eyebrow">Capsule 01 · Collection</span>
             <h1 class="hero__title">
               <span class="tg-word" style="--wi:0">Form</span>
               <span class="tg-word" style="--wi:1">in</span><br>
               <span class="tg-word" style="--wi:2">Motion.</span>
             </h1>
-            <p class="hero__desc">Fourteen modular uniforms across Women, Men, and Unisex—sculpted in heavyweight cotton fleece, tailored wide trousers, and unbranded low-profile footwear. Spin the 3D runway below to style every look head to toe.</p>
-          </div>
-
-          <div class="hero__lower">
+            <p class="hero__desc">Heavyweight fleece, wide-cut trousers, and unbranded leather footwear across Women, Men, and Unisex. Spin the 3D runway below to style every look.</p>
             <div class="hero__actions">
               <a href="#runway" class="hero__btn hero__btn--primary" data-nav="runway">
                 <span>Explore 3D Runway</span>
@@ -92,37 +96,38 @@
               </a>
               <a href="#shop" class="hero__btn hero__btn--ghost" data-nav="shop">Shop All (19)</a>
             </div>
+          </div>
 
-            <div class="hero__proof">
-              <dl class="hero__stats">
-                <div class="hero__stat">
-                  <dt>Modular runway looks</dt>
-                  <dd>14</dd>
-                </div>
-                <div class="hero__stat">
-                  <dt>Full-look bundle savings</dt>
-                  <dd>10%</dd>
-                </div>
-                <div class="hero__stat">
-                  <dt>Heavyweight cotton fleece</dt>
-                  <dd>520gsm</dd>
-                </div>
-                <div class="hero__stat">
-                  <dt>Free express shipping</dt>
-                  <dd>₱2,500+</dd>
-                </div>
-              </dl>
+          <div class="hero__worn" aria-label="Pieces worn in campaign photo">
+            <span class="hero__worn-label">Worn in this frame</span>
+            <div class="hero__worn-list">
+              <a href="product.html?id=knit-charcoal" class="hero__worn-item">
+                <span class="hero__worn-thumb">
+                  <img src="assets/kova-knit-charcoal.jpg" width="88" height="108" loading="eager" decoding="async" alt="">
+                </span>
+                <span class="hero__worn-info">
+                  <span class="hero__worn-name">Charcoal Ribbed Knit</span>
+                  <span class="hero__worn-meta">Men · ₱1,990</span>
+                </span>
+                <span class="hero__worn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="product.html?id=crew-sand" class="hero__worn-item">
+                <span class="hero__worn-thumb">
+                  <img src="assets/kova-crew-sand.jpg" width="88" height="108" loading="eager" decoding="async" alt="">
+                </span>
+                <span class="hero__worn-info">
+                  <span class="hero__worn-name">Sand 520gsm Crewneck</span>
+                  <span class="hero__worn-meta">Women · ₱1,490</span>
+                </span>
+                <span class="hero__worn-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
 
         <div class="hero__media">
           <figure class="hero__figure">
-            <img src="assets/kova-campaign-hero.jpg" width="1200" height="900" loading="eager" decoding="async" alt="KOVA Capsule 01 studio campaign featuring charcoal knitwear, sand crewneck, wide denim, and minimalist leather sneakers">
-            <figcaption class="hero__caption">
-              <span>Women · Men · Unisex</span>
-              <span>Architectural Streetwear</span>
-            </figcaption>
+            <img src="assets/kova-campaign-hero.jpg?v=2" width="1024" height="768" loading="eager" decoding="async" alt="KOVA Capsule 01 campaign featuring two models walking mid-stride in charcoal ribbed knitwear, indigo wide denim, sand heavyweight crewneck, and espresso pleated wide trousers">
           </figure>
         </div>
       </div>
@@ -1628,7 +1633,7 @@
       <div class="shop__inner">
         <div class="shop__head">
           <div>
-            <span class="shop__eyebrow">Capsule 01 — Archive</span>
+            <span class="shop__eyebrow">Capsule 01 · Archive</span>
             <h2 id="shop-title" class="shop__title">Shop All</h2>
           </div>
           <div class="shop__tools">
@@ -1643,10 +1648,10 @@
             <label class="shop__sort">
               <span class="rw__sr">Filter by category</span>
               <select id="shop-category">
-                <option value="all">Category: All (19)</option>
+                <option value="all">Category: All (23)</option>
                 <option value="tops">Tops &amp; Knitwear (11)</option>
                 <option value="bottoms">Bottoms (5)</option>
-                <option value="footwear">Footwear (3)</option>
+                <option value="footwear">Footwear (7)</option>
               </select>
             </label>
             <label class="shop__sort">
@@ -1661,10 +1666,10 @@
         </div>
 
         <div class="shop__filters" role="tablist" aria-label="Shop by department" id="shop-filters">
-          <button type="button" class="shop__chip is-active" data-dept="all" role="tab" aria-selected="true">All <span>19</span></button>
+          <button type="button" class="shop__chip is-active" data-dept="all" role="tab" aria-selected="true">All <span>23</span></button>
           <button type="button" class="shop__chip" data-dept="women" role="tab" aria-selected="false">Women <span>6</span></button>
           <button type="button" class="shop__chip" data-dept="men" role="tab" aria-selected="false">Men <span>7</span></button>
-          <button type="button" class="shop__chip" data-dept="unisex" role="tab" aria-selected="false">Unisex <span>6</span></button>
+          <button type="button" class="shop__chip" data-dept="unisex" role="tab" aria-selected="false">Unisex <span>10</span></button>
         </div>
 
         <div id="shop-grid" class="shop__grid"></div>
@@ -1673,116 +1678,7 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 4: UNIFIED STUDIO CRAFT & PATTERN DOSSIER
-         ================================================================== -->
-    <section id="craft" class="craft" aria-labelledby="craft-title">
-      <div class="craft__inner craft__split">
-        <div class="craft__head">
-          <span class="shop__eyebrow">KOVA Standard — Material &amp; Pattern Study</span>
-          <h2 id="craft-title" class="craft__title">Built to outlast seasons.</h2>
-          <p class="craft__sub">Custom-milled heavyweight textiles and architectural blocks calibrated in small studio batches to pair across all fourteen runway looks.</p>
-        </div>
-
-        <div class="craft__stack">
-          <div class="craft__grid" id="craft-grid">
-            <div class="craft__hover-bg" id="craft-hover-bg" aria-hidden="true"></div>
-
-            <article class="craft__card" tabindex="0">
-              <span class="craft__num">01</span>
-              <div class="craft__copy">
-                <h3>520gsm Heavyweight Fleece</h3>
-                <p>Custom-milled loopback cotton knitted for crisp architectural drape that holds its boxy volume wash after wash.</p>
-              </div>
-            </article>
-
-            <article class="craft__card" tabindex="0">
-              <span class="craft__num">02</span>
-              <div class="craft__copy">
-                <h3>Small-Batch Capsule Runs</h3>
-                <p>Produced in numbered studio batches with zero seasonal markdown clutter—each piece pairs across all fourteen looks.</p>
-              </div>
-            </article>
-
-            <article class="craft__card" tabindex="0">
-              <span class="craft__num">03</span>
-              <div class="craft__copy">
-                <h3>Lifetime Stitching Care</h3>
-                <p>Complimentary hemming, cuff reinforcement, and sole cleaning within two years on every Capsule 01 garment and shoe.</p>
-              </div>
-            </article>
-
-            <article class="craft__card" tabindex="0">
-              <span class="craft__num">04</span>
-              <div class="craft__copy">
-                <h3>Plastic-Free Archive Pack</h3>
-                <p>Delivered in reusable unbleached cotton dust bags and rigid recycled studio boxes built for long-term wardrobe storage.</p>
-              </div>
-            </article>
-          </div>
-
-          <div id="reviews" class="craft__patterns" aria-label="Core silhouette pattern notes">
-            <div class="craft__patterns-head">
-              <span class="shop__eyebrow">Pattern &amp; Fit Log — 03 Core Blocks</span>
-            </div>
-            <div class="reviews__ledger">
-              <article class="review-entry">
-                <button type="button" class="review-entry__thumb" data-quick-view="kova-low-01" aria-label="Inspect KOVA Low 01">
-                  <img src="assets/kova-low-01.jpg" width="160" height="200" loading="lazy" decoding="async" alt="KOVA Low 01 studio profile">
-                </button>
-                <div class="review-entry__body">
-                  <div class="review-entry__top">
-                    <span class="review-card__slot">01 · Footwear</span>
-                    <span class="review-entry__piece">KOVA Low 01</span>
-                  </div>
-                  <p class="review-card__quote">Sculpted on a low-profile Italian cupsole with stone-grey suede overlays calibrated to sit cleanly beneath wide hems.</p>
-                  <div class="review-entry__meta">
-                    <span class="review-card__author">KOVA Footwear Studio · Last 01</span>
-                    <button type="button" class="review-card__item" data-quick-view="kova-low-01">Inspect piece →</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="review-entry">
-                <button type="button" class="review-entry__thumb" data-quick-view="denim-indigo" aria-label="Inspect Relaxed Indigo Wide Denim">
-                  <img src="assets/kova-denim-indigo.jpg" width="160" height="200" loading="lazy" decoding="async" alt="Relaxed Indigo Wide Denim studio flat">
-                </button>
-                <div class="review-entry__body">
-                  <div class="review-entry__top">
-                    <span class="review-card__slot">02 · Bottoms</span>
-                    <span class="review-entry__piece">Relaxed Indigo Wide Denim</span>
-                  </div>
-                  <p class="review-card__quote">Cut from 14oz non-stretch cotton denim with a full wide-leg opening engineered for an effortless single break over low-top footwear.</p>
-                  <div class="review-entry__meta">
-                    <span class="review-card__author">KOVA Denim Workshop · Block 02</span>
-                    <button type="button" class="review-card__item" data-quick-view="denim-indigo">Inspect piece →</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="review-entry">
-                <button type="button" class="review-entry__thumb" data-quick-view="knit-charcoal" aria-label="Inspect Charcoal Ribbed Knit">
-                  <img src="assets/kova-knit-charcoal.jpg" width="160" height="200" loading="lazy" decoding="async" alt="Charcoal Ribbed Knit studio flat">
-                </button>
-                <div class="review-entry__body">
-                  <div class="review-entry__top">
-                    <span class="review-card__slot">03 · Knitwear</span>
-                    <span class="review-entry__piece">Charcoal Ribbed Knit</span>
-                  </div>
-                  <p class="review-card__quote">Dense 5-gauge merino-cotton vertical rib with a cropped boxy hem and dropped shoulder seam that holds volume without stiffness.</p>
-                  <div class="review-entry__meta">
-                    <span class="review-card__author">KOVA Knitwear Archive · Block 03</span>
-                    <button type="button" class="review-card__item" data-quick-view="knit-charcoal">Inspect piece →</button>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 6: ON-PAGE ABOUT KOVA STUDIO SECTION (Clean Unboxed Media)
+         SECTION 4: ON-PAGE ABOUT KOVA STUDIO SECTION (Clean Unboxed Media)
          ================================================================== -->
     <section id="about" class="about-sec" aria-labelledby="about-sec-title">
       <div class="about-sec__grid">
@@ -1793,47 +1689,38 @@
         </div>
 
         <div class="about-sec__body">
-          <span class="shop__eyebrow">Studio Notes — About KOVA</span>
-          <h2 id="about-sec-title" class="about-sec__title">Architecture for everyday movement.</h2>
-          <p class="about-sec__lead">KOVA is an architectural streetwear study built around tonal restraint, generous boxy proportions, and sculptural low-profile footwear. Every look on the 3D Runway is designed as a modular three-piece uniform.</p>
-          <p class="about-sec__text">Instead of chasing loud seasonal drops, we focus on textile density—520gsm loopback cotton fleece, 320gsm combed jersey, and hand-finished matte leather sneakers stripped of exterior branding.</p>
+          <span class="shop__eyebrow">About KOVA</span>
+          <h2 id="about-sec-title" class="about-sec__title">Quiet proportion. Built to last.</h2>
+          <p class="about-sec__lead">KOVA designs tonal everyday uniforms rooted in boxy silhouettes, clean drape, and zero exterior branding.</p>
+          <p class="about-sec__text">Every piece in Capsule 01 is cut in small batches from custom-milled 520gsm fleece, 14oz cotton denim, and matte calfskin so tops, trousers, and footwear pair effortlessly across seasons.</p>
 
-          <div class="about-specs">
+          <dl class="about-specs">
             <div class="about-spec">
-              <span class="about-spec-label">Format</span>
-              <span class="about-spec-val">14 Modular Looks · 19 Pieces (Women · Men · Unisex)</span>
+              <dt class="about-spec-label">Fabrics</dt>
+              <dd class="about-spec-val">520gsm loopback fleece, 320gsm jersey, 14oz denim</dd>
             </div>
             <div class="about-spec">
-              <span class="about-spec-label">Materials</span>
-              <span class="about-spec-val">520gsm Fleece · 320gsm Jersey · Calfskin</span>
+              <dt class="about-spec-label">Craft &amp; Care</dt>
+              <dd class="about-spec-val">Complimentary hemming and stitching care for 2 years</dd>
             </div>
             <div class="about-spec">
-              <span class="about-spec-label">Atelier Care</span>
-              <span class="about-spec-val">Complimentary Hemming &amp; Cleaning</span>
+              <dt class="about-spec-label">Packaging</dt>
+              <dd class="about-spec-val">Plastic-free cotton dust bags and recycled archive boxes</dd>
             </div>
-            <div class="about-spec">
-              <span class="about-spec-label">Bundle System</span>
-              <span class="about-spec-val">Automatic 10% Savings on Complete 3-Piece Looks</span>
-            </div>
-          </div>
-
-          <div class="about-sec__cta">
-            <button type="button" class="about-sec__link" data-nav="lookbook">Open 14-Look Contact Sheet →</button>
-          </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         SECTION 7: ASYMMETRIC FAQ ACCORDION ("Before you order")
+         SECTION 5: ASYMMETRIC FAQ ACCORDION ("Before you order")
          ================================================================== -->
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="faq__grid">
         <div class="faq__intro">
           <span class="shop__eyebrow">Support &amp; Details</span>
           <h2 id="faq-title" class="faq__title">Before you order</h2>
-          <p class="faq__desc">Sizing guidance, automatic full-look bundle math, shipping thresholds, and garment care—all in one place.</p>
-          <button type="button" class="faq__contact" data-nav="about">Read studio notes →</button>
+          <p class="faq__desc">Sizing guidance, automatic full-look bundle math, shipping thresholds, and garment care, all in one place.</p>
         </div>
 
         <div class="faq__list" id="faq-list">
@@ -1913,21 +1800,21 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 8: FULL-BLEED CLOSING EDITORIAL BANNER (Single Primary Action)
+         SECTION 6: FULL-BLEED CLOSING EDITORIAL BANNER (Bottom-Anchored Scrim)
          ================================================================== -->
     <section id="closing" class="closing" aria-labelledby="closing-title">
       <div class="closing__panel">
         <img class="closing__bg" src="assets/kova-closing-walk.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true">
         <div class="closing__scrim" aria-hidden="true"></div>
         <div class="closing__content">
-          <span class="closing__eyebrow">Capsule 01 — Complete the Uniform</span>
+          <span class="closing__eyebrow">Capsule 01</span>
           <h2 id="closing-title" class="closing__title">Step into Capsule 01.</h2>
-          <p class="closing__desc">Spin the 3D runway to isolate any silhouette with numbered garment pins, or bundle all three pieces for automatic 10% savings.</p>
+          <p class="closing__desc">Fourteen tonal looks across Women, Men, and Unisex, built to wear together.</p>
           <div class="closing__actions">
             <a href="#runway" class="closing__btn closing__btn--light" data-nav="runway">
               <span>Explore 3D Runway ↑</span>
             </a>
-            <button type="button" class="closing__inline-link" data-open-bag>or review your styling bag →</button>
+            <button type="button" class="closing__inline-link" data-open-bag>Review styling bag →</button>
           </div>
         </div>
       </div>
@@ -1935,7 +1822,7 @@
   </main>
 
   <!-- ====================================================================
-       SECTION 4: MINIMALIST BRAND FOOTER
+       MINIMALIST BRAND FOOTER
        ==================================================================== -->
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -1943,42 +1830,66 @@
         <a href="#hero" class="brand" data-nav="home" aria-label="KOVA Home">
           <img src="assets/kova-logo.svg" width="68" height="24" alt="KOVA">
         </a>
-        <p>Architectural streetwear study crafted in heavyweight fleece, washed wide denim, and sculptural low-profile footwear.</p>
+        <p>Tonal everyday uniforms in heavyweight fleece, wide tailoring, and unbranded leather footwear.</p>
       </div>
 
-      <div class="site-footer__col">
-        <h3>Navigation</h3>
+      <div class="site-footer__col site-footer__col--links">
+        <h3>Shop</h3>
         <ul>
-          <li><a href="#runway" data-dept-nav="women">Women (07 Looks)</a></li>
-          <li><a href="#runway" data-dept-nav="men">Men (07 Looks)</a></li>
-          <li><a href="#shop" data-dept-nav="unisex">Unisex Core (6)</a></li>
-          <li><a href="#shop" data-nav="shop">Shop All (19)</a></li>
-          <li><a href="#lookbook" data-nav="lookbook">Lookbook Index</a></li>
+          <li><a href="#runway" data-dept-nav="women">Women</a></li>
+          <li><a href="#runway" data-dept-nav="men">Men</a></li>
+          <li><a href="#shop" data-dept-nav="unisex">Unisex</a></li>
+          <li><a href="#shop" data-nav="shop">Shop All</a></li>
+          <li><a href="#runway" data-nav="runway">3D Runway</a></li>
+          <li><a href="#lookbook" data-nav="lookbook">Lookbook</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col site-footer__col--links">
+        <h3>Client Care</h3>
+        <ul>
           <li><a href="#about" data-nav="about">About KOVA</a></li>
-          <li><a href="#faq" data-nav="faq">FAQ</a></li>
+          <li><a href="#faq" data-nav="faq">Sizing &amp; FAQ</a></li>
+          <li><button type="button" class="site-footer__action" data-open-bag>Styling Bag</button></li>
+          <li><button type="button" class="site-footer__action" data-open-saved>Saved Items</button></li>
         </ul>
       </div>
 
-      <div class="site-footer__col">
-        <h3>Storefront Details</h3>
-        <ul>
-          <li>14 Modular Runway Looks (Men &amp; Women)</li>
-          <li>Automatic 10% Full-Look Bundle</li>
-          <li>Free Express Shipping Over ₱2,500</li>
-          <li>Promo Code: <code>KOVA10</code></li>
-        </ul>
-      </div>
-
-      <div class="site-footer__col">
-        <h3>Client Services</h3>
-        <p class="site-footer__note">Complimentary standard shipping on every order, free 30-day returns and size exchanges, and automatic 10% savings when bundling any complete 3-piece runway look.</p>
+      <div class="site-footer__col site-footer__dispatch">
+        <h3>Capsule Dispatch</h3>
+        <p class="site-footer__note">Early access to Capsule 02 drops and 10% off your first order.</p>
+        <form id="footer-dispatch-form" class="footer-dispatch__form" novalidate>
+          <label for="footer-dispatch-email" class="rw__sr">Email address</label>
+          <input type="email" id="footer-dispatch-email" name="email" placeholder="Email address" autocomplete="email" required>
+          <button type="submit" class="footer-dispatch__btn">Join →</button>
+        </form>
+        <p id="footer-dispatch-msg" class="footer-dispatch__msg" role="status" aria-live="polite"></p>
       </div>
     </div>
     <div class="site-footer__bottom">
-      <span>© KOVA Studio — Capsule 01</span>
-      <span>Architectural Streetwear · Women · Men · Unisex</span>
+      <span>© 2026 KOVA Studio · Capsule 01</span>
+      <span>Manila · PHP (₱)</span>
     </div>
   </footer>
+
+  <!-- RIGHT SLIDE-OVER SAVED ITEMS DRAWER -->
+  <dialog id="saved-dialog" class="kova-dialog bag-drawer saved-drawer" aria-labelledby="saved-dialog-title">
+    <div class="bag-drawer__head">
+      <div class="bag-heading">
+        <div>
+          <span class="dialog-kicker">KOVA Shortlist</span>
+          <h2 id="saved-dialog-title">Saved items <span class="bag-drawer__count">(<span data-fav-count>0</span>)</span></h2>
+        </div>
+        <button type="button" id="close-saved" class="dialog-close" aria-label="Close saved items">×</button>
+      </div>
+    </div>
+    <div class="bag-drawer__body">
+      <div id="saved-items"></div>
+    </div>
+    <div class="bag-drawer__foot saved-drawer__foot">
+      <button type="button" id="clear-saved" class="bag-export-btn" hidden>Clear saved list</button>
+    </div>
+  </dialog>
 
   <!-- RIGHT SLIDE-OVER STYLING BAG DRAWER -->
   <dialog id="bag-dialog" class="kova-dialog bag-drawer" aria-labelledby="bag-dialog-title">
@@ -2162,106 +2073,6 @@
     </div>
   </dialog>
 
-  <!-- EDITORIAL SPLIT-SCREEN PRODUCT DETAIL MODAL -->
-  <dialog id="quickview-dialog" class="kova-dialog qv-modal" aria-labelledby="qv-title">
-    <div class="qv-mobile-bar">
-      <span class="qv-mobile-bar__title" id="qv-mobile-title">Product Details</span>
-      <button type="button" class="dialog-close qv-mobile-bar__close" data-dialog-close aria-label="Close product preview">×</button>
-    </div>
-    <div class="qv-split">
-      <!-- Left Interactive Gallery Column -->
-      <div class="qv-gallery">
-        <div class="qv-stage" id="qv-stage" role="button" tabindex="0" aria-label="Toggle product image zoom">
-          <img id="qv-img" src="" alt="">
-          <span class="qv-zoom-hint" id="qv-zoom-hint">Click to zoom</span>
-        </div>
-        <div class="qv-thumbs-wrap" id="qv-thumbs-wrap">
-          <button type="button" class="qv-thumbs-arrow qv-thumbs-arrow--prev" data-qv-thumbs-prev aria-label="Scroll product views left" hidden>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <div class="qv-thumbs" id="qv-thumbs" role="tablist" aria-label="Product views"></div>
-          <button type="button" class="qv-thumbs-arrow qv-thumbs-arrow--next" data-qv-thumbs-next aria-label="Scroll product views right" hidden>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-        <div class="qv-runway-bar" id="qv-runway-bar" hidden>
-          <span class="qv-runway-label" id="qv-runway-label"></span>
-          <button type="button" id="qv-jump-runway" class="qv-runway-link">View on 3D Runway →</button>
-        </div>
-      </div>
-
-      <!-- Right Editorial Specification Column -->
-      <div class="qv-spec">
-        <div class="qv-spec__head">
-          <div class="qv-spec__head-copy">
-            <div class="qv-badges">
-              <span class="dialog-kicker" id="qv-vendor">KOVA Studio</span>
-              <span class="qv-tag" id="qv-badge" hidden>New</span>
-              <span class="qv-tag qv-tag--soft">10% Bundle Eligible</span>
-            </div>
-            <h2 id="qv-title" class="qv-title">Product</h2>
-            <p class="qv-price" id="qv-price">₱1,990.00</p>
-          </div>
-          <button type="button" class="dialog-close qv-modal__close" data-dialog-close aria-label="Close product preview">×</button>
-        </div>
-
-        <div class="qv-spec__scroll">
-          <p class="qv-desc" id="qv-desc"></p>
-          <p class="qv-model-fit" id="qv-model-fit" hidden></p>
-          <div class="qv-colorways" id="qv-colorways" hidden></div>
-
-          <fieldset class="rw__opt qv-opt">
-            <div class="qv-size-head">
-              <legend class="rw__opt-name" id="qv-legend">Size</legend>
-              <button type="button" id="qv-sizeguide-toggle" class="qv-sizeguide-btn" aria-expanded="false" aria-controls="qv-sizeguide">Size guide</button>
-            </div>
-            <div class="rw__pills" id="qv-pills"></div>
-          </fieldset>
-
-          <div id="qv-sizeguide" class="qv-sizeguide" hidden></div>
-
-          <div class="qv-cta-wrap">
-            <button type="button" class="rw__confirm qv-add-btn" id="qv-add">
-              <span>Add to styling bag</span>
-            </button>
-          </div>
-
-          <div class="qv-accordions" id="qv-accordions">
-            <div class="qv-acc is-open">
-              <button type="button" class="qv-acc__btn" aria-expanded="true" aria-controls="qv-acc-panel-1">
-                <span>Fit &amp; Sizing</span>
-                <span class="qv-acc__plus" aria-hidden="true">+</span>
-              </button>
-              <div class="qv-acc__panel" id="qv-acc-panel-1">
-                <div class="qv-acc__inner"><p id="qv-acc-fit"></p></div>
-              </div>
-            </div>
-
-            <div class="qv-acc">
-              <button type="button" class="qv-acc__btn" aria-expanded="false" aria-controls="qv-acc-panel-2">
-                <span>Materials &amp; Craft</span>
-                <span class="qv-acc__plus" aria-hidden="true">+</span>
-              </button>
-              <div class="qv-acc__panel" id="qv-acc-panel-2">
-                <div class="qv-acc__inner"><p id="qv-acc-materials"></p></div>
-              </div>
-            </div>
-
-            <div class="qv-acc">
-              <button type="button" class="qv-acc__btn" aria-expanded="false" aria-controls="qv-acc-panel-3">
-                <span>Shipping &amp; 30-Day Returns</span>
-                <span class="qv-acc__plus" aria-hidden="true">+</span>
-              </button>
-              <div class="qv-acc__panel" id="qv-acc-panel-3">
-                <div class="qv-acc__inner"><p>Complimentary standard delivery (3–5 business days). Express courier unlocks free over ₱2,500. Unworn items qualify for 30-day free returns or size exchanges.</p></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
   <!-- UNIFIED 3-PIECE "COMPLETE THE LOOK" BUNDLE SIZE PICKER -->
   <dialog id="bundle-dialog" class="kova-dialog bundle-modal" aria-labelledby="bundle-dialog-title">
     <div class="bundle-modal__head">
@@ -2300,14 +2111,13 @@
       <ul class="mobile-nav__list" role="list">
         <li><a href="#runway" data-mobile-dept="women"><span>Women</span><span class="mobile-nav__meta">07 Looks</span></a></li>
         <li><a href="#runway" data-mobile-dept="men"><span>Men</span><span class="mobile-nav__meta">07 Looks</span></a></li>
-        <li><a href="#shop" data-mobile-dept="unisex"><span>Unisex Core</span><span class="mobile-nav__meta">06 Pieces</span></a></li>
+        <li><a href="#shop" data-mobile-dept="unisex"><span>Unisex Core</span><span class="mobile-nav__meta">10 Pieces</span></a></li>
       </ul>
       <p class="mobile-nav__group-label">Explore</p>
       <ul class="mobile-nav__list" role="list">
         <li><a href="#runway" data-mobile-nav="runway"><span>3D Runway</span><span class="mobile-nav__meta">14 Looks</span></a></li>
-        <li><a href="#shop" data-mobile-nav="shop"><span>Shop All</span><span class="mobile-nav__meta">19 Pieces</span></a></li>
+        <li><a href="#shop" data-mobile-nav="shop"><span>Shop All</span><span class="mobile-nav__meta">23 Pieces</span></a></li>
         <li><a href="#lookbook" data-mobile-nav="lookbook"><span>Lookbook Index</span><span class="mobile-nav__meta">Contact Sheet</span></a></li>
-        <li><a href="#craft" data-mobile-nav="craft"><span>Craft &amp; Pattern</span><span class="mobile-nav__meta">Material Study</span></a></li>
         <li><a href="#about" data-mobile-nav="about"><span>About KOVA</span><span class="mobile-nav__meta">Studio Notes</span></a></li>
         <li><a href="#faq" data-mobile-nav="faq"><span>FAQ</span><span class="mobile-nav__meta">Sizing &amp; Care</span></a></li>
       </ul>
@@ -2317,6 +2127,7 @@
   <!-- TOAST STATUS -->
   <div id="bag-status" role="status" aria-live="polite"></div>
 
-  <script src="runway.js" defer></script>
+  <script src="kova-core.js?v=9" defer></script>
+  <script src="runway.js?v=6" defer></script>
 </body>
 </html>

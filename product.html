@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>KOVA — Capsule 01 Product Detail</title>
+  <meta name="description" content="Explore KOVA Capsule 01 architectural streetwear pieces with 5-angle editorial photography, colorway switching, and full fabric specifications.">
+  <link rel="icon" type="image/svg+xml" href="assets/kova-favicon.svg">
+  <link rel="apple-touch-icon" href="assets/kova-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('kova-theme-v1')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="pdp.css?v=7">
+</head>
+<body class="pdp-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <a href="index.html#hero" class="brand" aria-label="KOVA Home">
+      <img src="assets/kova-logo.svg" width="68" height="24" alt="KOVA">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html?dept=women#runway" data-dept-nav="women">Women</a>
+      <a href="index.html?dept=men#runway" data-dept-nav="men">Men</a>
+      <a href="index.html?dept=unisex#shop" data-dept-nav="unisex">Unisex</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="index.html#runway" data-nav="runway">Runway</a>
+      <a href="index.html#shop" data-nav="shop" aria-current="page">Shop All</a>
+      <a href="index.html#about" data-nav="about">About</a>
+      <a href="index.html#faq" data-nav="faq">FAQ</a>
+    </nav>
+    <div class="site-header__actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle theme">
+        <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+        </svg>
+      </button>
+      <button type="button" id="open-saved" class="header-saved-btn" aria-label="Open saved items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span data-fav-count>0</span>
+      </button>
+      <button type="button" id="open-bag" aria-label="Open styling bag">
+        <svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"/>
+        </svg>
+        <span data-cart-count>0</span>
+      </button>
+      <button type="button" id="open-mobile-nav" class="mobile-nav-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="pdp-main" tabindex="-1">
+    <!-- Breadcrumb Bar -->
+    <div class="pdp-crumbbar">
+      <nav class="pdp-breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html#shop" id="pdp-crumb-dept">Archive</a>
+        <span aria-hidden="true">/</span>
+        <span id="pdp-crumb-name" aria-current="page">Piece</span>
+      </nav>
+      <a href="index.html#shop" class="pdp-back-link">← Back to Archive</a>
+    </div>
+
+    <!-- ==================================================================
+         SECTION 1: 2-COLUMN EDITORIAL GALLERY + BUY BOX
+         ================================================================== -->
+    <section class="pdp-hero" aria-labelledby="pdp-title">
+      <!-- Left: 5-Slot Vertical Thumbnail Rail + Tall Stage -->
+      <div class="pdp-gallery">
+        <div class="pdp-rail-wrap">
+          <div class="pdp-thumbs" id="pdp-thumbs" role="tablist" aria-label="Product photography angles"></div>
+          <button type="button" class="pdp-rail-next" id="pdp-rail-next" aria-label="Next product angle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pdp-stage-col">
+          <div class="pdp-stage" id="pdp-stage" tabindex="0" role="region" aria-label="Active product photograph">
+            <span class="pdp-stage__pill" id="pdp-stage-pill">01 / 05 · Front</span>
+            <img id="pdp-main-img" class="pdp-stage__img" src="" alt="" decoding="async">
+            <button type="button" class="pdp-zoom-btn" id="pdp-zoom-btn" aria-pressed="false" aria-label="Toggle product image zoom">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pdp-runway-note" id="pdp-runway-note" hidden>
+            <span id="pdp-runway-text"></span>
+            <a id="pdp-runway-link" href="index.html#runway">View on 3D Runway →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Simplified Architectural Buy Box -->
+      <div class="pdp-buybox">
+        <div class="pdp-buybox__top">
+          <div class="pdp-badges">
+            <span class="pdp-badge" id="pdp-badge" hidden>New Arrival</span>
+            <span class="pdp-vendor" id="pdp-vendor">KOVA Studio</span>
+          </div>
+          <h1 id="pdp-title" class="pdp-title">Loading piece…</h1>
+
+          <div class="pdp-rating-row">
+            <span class="pdp-stars" aria-hidden="true">★★★★★</span>
+            <span class="pdp-rating-score" id="pdp-rating">4.9</span>
+            <span class="pdp-rating-count" id="pdp-review-count">(128 reviews)</span>
+            <span class="pdp-meta-dot" aria-hidden="true">·</span>
+            <span class="pdp-model-fit" id="pdp-model-fit"></span>
+          </div>
+
+          <div class="pdp-price-row">
+            <strong class="pdp-price" id="pdp-price">₱0.00</strong>
+            <span class="pdp-bundle-chip">10% Off 3-Piece Look</span>
+          </div>
+
+          <p class="pdp-desc" id="pdp-desc"></p>
+        </div>
+
+        <!-- Simplified Color Selector (Same-Pose Swapping) -->
+        <div class="pdp-block" id="pdp-color-block">
+          <div class="pdp-block__head">
+            <span class="pdp-block__label">Color: <strong id="pdp-color-name">Charcoal</strong></span>
+          </div>
+          <div class="pdp-swatches" id="pdp-swatches" role="radiogroup" aria-label="Select colorway"></div>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="pdp-block">
+          <div class="pdp-block__head">
+            <span class="pdp-block__label"><span id="pdp-size-label">Size</span>: <strong id="pdp-selected-size">M</strong></span>
+            <button type="button" class="pdp-sizeguide-trigger" id="pdp-open-sizeguide">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/>
+                <path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/>
+              </svg>
+              <span>Size Guide</span>
+            </button>
+          </div>
+          <div class="pdp-sizes" id="pdp-sizes" role="radiogroup" aria-label="Select size"></div>
+        </div>
+
+        <!-- Primary Action Row: Add to Bag + React Bits Pulse Heart -->
+        <div class="pdp-cta-row">
+          <button type="button" class="pdp-add-btn" id="pdp-add-btn">
+            <svg width="18" height="20" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"/>
+            </svg>
+            <span id="pdp-add-label">Add to Styling Bag</span>
+          </button>
+          <div id="pdp-heart-slot" class="pdp-heart-slot"></div>
+        </div>
+
+        <!-- 3-Column Trust Strip -->
+        <div class="pdp-trust" aria-label="Storefront guarantees">
+          <div class="pdp-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <div>
+              <strong>Free Express</strong>
+              <span>Orders over ₱2,500</span>
+            </div>
+          </div>
+          <div class="pdp-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <div>
+              <strong>Easy Returns</strong>
+              <span>30-day free swaps</span>
+            </div>
+          </div>
+          <div class="pdp-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <div>
+              <strong>10% Look Bundle</strong>
+              <span>Auto-applied in bag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 2: 3-TAB EDITORIAL DETAILS + FABRIC MACRO VISUAL
+         (Strictly Details, Materials, Size & Fit — Shipping & Returns excluded)
+         ================================================================== -->
+    <section class="pdp-tabs-section" aria-label="Product specifications">
+      <div class="pdp-tabs-grid">
+        <div class="pdp-tabs-col">
+          <div class="pdp-tablist" id="pdp-tablist" role="tablist" aria-label="Product information tabs">
+            <button type="button" class="pdp-tab is-active" id="tab-details" role="tab" aria-selected="true" aria-controls="panel-details" data-pdp-tab="details">Details</button>
+            <button type="button" class="pdp-tab" id="tab-materials" role="tab" aria-selected="false" aria-controls="panel-materials" data-pdp-tab="materials">Materials</button>
+            <button type="button" class="pdp-tab" id="tab-sizefit" role="tab" aria-selected="false" aria-controls="panel-sizefit" data-pdp-tab="sizeFit">Size &amp; Fit</button>
+            <span class="pdp-tab-indicator" id="pdp-tab-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="pdp-tab-panels">
+            <div class="pdp-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details" data-pdp-panel="details"></div>
+            <div class="pdp-panel" id="panel-materials" role="tabpanel" aria-labelledby="tab-materials" data-pdp-panel="materials" hidden></div>
+            <div class="pdp-panel" id="panel-sizefit" role="tabpanel" aria-labelledby="tab-sizefit" data-pdp-panel="sizeFit" hidden></div>
+          </div>
+        </div>
+
+        <figure class="pdp-fabric-card">
+          <div class="pdp-fabric-frame">
+            <img id="pdp-fabric-img" src="" alt="" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="pdp-fabric-caption" id="pdp-fabric-caption">MATERIAL ARCHIVE · MACRO STUDY</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 3: "YOU MAY ALSO LIKE" (4-Column Grid with Pulse Heart)
+         ================================================================== -->
+    <section class="pdp-related" aria-labelledby="pdp-related-title">
+      <div class="pdp-related__head">
+        <h2 id="pdp-related-title" class="pdp-related__title">You May Also Like</h2>
+        <a href="index.html#shop" class="pdp-related__all">View All →</a>
+      </div>
+      <div class="pdp-related__grid" id="pdp-related-grid"></div>
+    </section>
+  </main>
+
+  <!-- MINIMALIST BRAND FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a href="index.html#hero" class="brand" aria-label="KOVA Home">
+          <img src="assets/kova-logo.svg" width="68" height="24" alt="KOVA">
+        </a>
+        <p>Tonal everyday uniforms in heavyweight fleece, wide tailoring, and unbranded leather footwear.</p>
+      </div>
+      <div class="site-footer__col site-footer__col--links">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="index.html?dept=women#runway">Women</a></li>
+          <li><a href="index.html?dept=men#runway">Men</a></li>
+          <li><a href="index.html?dept=unisex#shop">Unisex</a></li>
+          <li><a href="index.html#shop">Shop All</a></li>
+          <li><a href="index.html#runway">3D Runway</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col site-footer__col--links">
+        <h3>Client Care</h3>
+        <ul>
+          <li><a href="index.html#about">About KOVA</a></li>
+          <li><a href="index.html#faq">Sizing &amp; FAQ</a></li>
+          <li><button type="button" class="site-footer__action" data-open-bag>Styling Bag</button></li>
+          <li><button type="button" class="site-footer__action" data-open-saved>Saved Items</button></li>
+        </ul>
+      </div>
+      <div class="site-footer__col site-footer__dispatch">
+        <h3>Capsule Dispatch</h3>
+        <p class="site-footer__note">Early access to Capsule 02 drops and 10% off your first order.</p>
+        <form id="footer-dispatch-form" class="footer-dispatch__form" novalidate>
+          <label for="footer-dispatch-email" class="rw__sr">Email address</label>
+          <input type="email" id="footer-dispatch-email" name="email" placeholder="Email address" autocomplete="email" required>
+          <button type="submit" class="footer-dispatch__btn">Join →</button>
+        </form>
+        <p id="footer-dispatch-msg" class="footer-dispatch__msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 KOVA Studio · Capsule 01</span>
+      <span>Manila · PHP (₱)</span>
+    </div>
+  </footer>
+
+  <!-- SIZE GUIDE MODAL -->
+  <dialog id="sizeguide-dialog" class="kova-dialog pdp-sizeguide-modal" aria-labelledby="sizeguide-dialog-title">
+    <div class="bag-heading">
+      <div>
+        <span class="dialog-kicker">KOVA Pattern Room</span>
+        <h2 id="sizeguide-dialog-title">Size &amp; Measurement Guide</h2>
+      </div>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="Close size guide">×</button>
+    </div>
+    <p class="pdp-sg-note" id="sizeguide-dialog-note">Garment measurements in centimeters. Take your usual size for KOVA’s relaxed architectural drape.</p>
+    <div class="pdp-sg-table-wrap" id="sizeguide-dialog-body"></div>
+  </dialog>
+
+  <!-- RIGHT SLIDE-OVER SAVED ITEMS DRAWER -->
+  <dialog id="saved-dialog" class="kova-dialog bag-drawer saved-drawer" aria-labelledby="saved-dialog-title">
+    <div class="bag-drawer__head">
+      <div class="bag-heading">
+        <div>
+          <span class="dialog-kicker">KOVA Shortlist</span>
+          <h2 id="saved-dialog-title">Saved items <span class="bag-drawer__count">(<span data-fav-count>0</span>)</span></h2>
+        </div>
+        <button type="button" id="close-saved" class="dialog-close" aria-label="Close saved items">×</button>
+      </div>
+    </div>
+    <div class="bag-drawer__body">
+      <div id="saved-items"></div>
+    </div>
+    <div class="bag-drawer__foot saved-drawer__foot">
+      <button type="button" id="clear-saved" class="bag-export-btn" hidden>Clear saved list</button>
+    </div>
+  </dialog>
+
+  <!-- RIGHT SLIDE-OVER STYLING BAG DRAWER -->
+  <dialog id="bag-dialog" class="kova-dialog bag-drawer" aria-labelledby="bag-dialog-title">
+    <div class="bag-drawer__head">
+      <div class="bag-heading">
+        <div>
+          <span class="dialog-kicker">KOVA Storefront</span>
+          <h2 id="bag-dialog-title">Styling bag <span class="bag-drawer__count">(<span data-cart-count>0</span>)</span></h2>
+        </div>
+        <button type="button" id="close-bag" class="dialog-close" aria-label="Close styling bag">×</button>
+      </div>
+      <div id="bag-shipping" class="bag-shipping" hidden>
+        <p id="bag-shipping-text" class="bag-shipping__text"></p>
+        <div class="bag-shipping__track"><span id="bag-shipping-fill" class="bag-shipping__fill"></span></div>
+      </div>
+    </div>
+    <div class="bag-drawer__body">
+      <div id="bag-items"></div>
+      <div id="bag-upsell" class="bag-upsell"></div>
+    </div>
+    <div class="bag-drawer__foot">
+      <div id="bag-promo-wrap" class="bag-promo" hidden>
+        <form id="bag-promo-form" class="bag-promo__form">
+          <label for="bag-promo-input" class="rw__sr">Promo code</label>
+          <input type="text" id="bag-promo-input" placeholder="Promo code (try KOVA10)" autocomplete="off">
+          <button type="submit">Apply</button>
+        </form>
+        <p id="bag-promo-msg" class="bag-promo__msg" role="status" aria-live="polite"></p>
+      </div>
+      <div id="bag-summary" class="bag-summary">
+        <p id="bag-total"></p>
+      </div>
+      <div class="bag-actions">
+        <button type="button" id="open-checkout" class="bag-checkout-btn" disabled>
+          <span>Proceed to checkout</span>
+          <svg width="18" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
+        </button>
+        <button type="button" id="export-bag" class="bag-export-btn" disabled>Download outfit shortlist (.txt)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3-STEP CHECKOUT DIALOG -->
+  <dialog id="checkout-dialog" class="kova-dialog kova-dialog--checkout" aria-labelledby="checkout-title">
+    <div class="bag-heading">
+      <div>
+        <span class="dialog-kicker">KOVA Online Store</span>
+        <h2 id="checkout-title">Checkout</h2>
+      </div>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="Close checkout">×</button>
+    </div>
+    <ol class="co-steps" aria-label="Checkout progress">
+      <li class="co-step is-active" data-co-indicator="1"><span>01</span> Shipping</li>
+      <li class="co-step" data-co-indicator="2"><span>02</span> Payment</li>
+      <li class="co-step" data-co-indicator="3"><span>03</span> Confirmation</li>
+    </ol>
+    <form id="co-step-1" class="co-pane" data-co-pane="1">
+      <div class="co-pane__head">
+        <h3>Contact &amp; Shipping</h3>
+        <button type="button" id="co-fill-demo" class="co-link-btn">Auto-fill sample</button>
+      </div>
+      <div class="co-grid">
+        <label class="co-field co-field--full"><span>Full name</span><input type="text" name="name" required placeholder="Alex Rivera"></label>
+        <label class="co-field co-field--full"><span>Email address</span><input type="email" name="email" required placeholder="alex@kovastudio.com"></label>
+        <label class="co-field co-field--full"><span>Street address</span><input type="text" name="address" required placeholder="28 Esteban St, Legazpi Village"></label>
+        <label class="co-field"><span>City</span><input type="text" name="city" required placeholder="Makati"></label>
+        <label class="co-field"><span>Postal code</span><input type="text" name="zip" required placeholder="1229"></label>
+      </div>
+      <fieldset class="co-ship-methods">
+        <legend>Delivery method</legend>
+        <label class="co-radio">
+          <input type="radio" name="shipping" value="standard" checked>
+          <span><strong>Standard Shipping</strong><small>3–5 business days</small></span>
+          <strong class="co-radio-price">Free</strong>
+        </label>
+        <label class="co-radio">
+          <input type="radio" name="shipping" value="express">
+          <span><strong>Express Courier</strong><small>1–2 business days</small></span>
+          <strong class="co-radio-price" id="co-express-price">₱150.00</strong>
+        </label>
+      </fieldset>
+      <div class="co-actions">
+        <button type="submit" class="bag-checkout-btn">Continue to payment →</button>
+      </div>
+    </form>
+    <form id="co-step-2" class="co-pane" data-co-pane="2" hidden>
+      <div class="co-demo-banner">Storefront Preview — No real charge or payment is processed.</div>
+      <div class="co-pane__head">
+        <h3>Payment Details</h3>
+        <button type="button" id="co-fill-card" class="co-link-btn">Auto-fill test card</button>
+      </div>
+      <div class="co-grid">
+        <label class="co-field co-field--full"><span>Name on card</span><input type="text" name="cardName" required placeholder="Alex Rivera"></label>
+        <label class="co-field co-field--full"><span>Card number</span><input type="text" name="cardNumber" required inputmode="numeric" placeholder="4242 4242 4242 4242"></label>
+        <label class="co-field"><span>Expiry</span><input type="text" name="expiry" required placeholder="08 / 29"></label>
+        <label class="co-field"><span>CVC</span><input type="text" name="cvc" required inputmode="numeric" placeholder="424"></label>
+      </div>
+      <div id="co-review-summary" class="co-summary"></div>
+      <div class="co-actions co-actions--split">
+        <button type="button" id="co-back-1" class="bag-export-btn">← Back</button>
+        <button type="submit" id="co-place-order" class="bag-checkout-btn">Place order</button>
+      </div>
+    </form>
+    <div id="co-step-3" class="co-pane co-confirm" data-co-pane="3" hidden>
+      <div class="co-confirm__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
+      </div>
+      <span class="dialog-kicker">Order Confirmed</span>
+      <h3 id="co-order-id">#KV-2026-0000</h3>
+      <p class="bag-note" id="co-confirm-note"></p>
+      <div id="co-receipt" class="co-summary"></div>
+      <div class="co-actions">
+        <button type="button" id="co-done" class="bag-checkout-btn">Continue exploring</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAVIGATION DRAWER (<= 959px) -->
+  <dialog id="mobile-nav-dialog" class="kova-dialog mobile-nav-drawer" aria-labelledby="mobile-nav-title">
+    <div class="mobile-nav__head">
+      <div>
+        <span class="dialog-kicker">KOVA Studio</span>
+        <h2 id="mobile-nav-title" class="mobile-nav__title">Capsule 01</h2>
+      </div>
+      <button type="button" class="dialog-close mobile-nav__close" data-dialog-close aria-label="Close navigation menu">×</button>
+    </div>
+    <div class="mobile-nav__body">
+      <p class="mobile-nav__group-label">Departments</p>
+      <ul class="mobile-nav__list" role="list">
+        <li><a href="index.html?dept=women#runway"><span>Women</span><span class="mobile-nav__meta">07 Looks</span></a></li>
+        <li><a href="index.html?dept=men#runway"><span>Men</span><span class="mobile-nav__meta">07 Looks</span></a></li>
+        <li><a href="index.html?dept=unisex#shop"><span>Unisex Core</span><span class="mobile-nav__meta">10 Pieces</span></a></li>
+      </ul>
+      <p class="mobile-nav__group-label">Explore</p>
+      <ul class="mobile-nav__list" role="list">
+        <li><a href="index.html#runway"><span>3D Runway</span><span class="mobile-nav__meta">14 Looks</span></a></li>
+        <li><a href="index.html#shop"><span>Shop All</span><span class="mobile-nav__meta">23 Pieces</span></a></li>
+        <li><a href="index.html#about"><span>About KOVA</span><span class="mobile-nav__meta">Studio Notes</span></a></li>
+        <li><a href="index.html#faq"><span>FAQ</span><span class="mobile-nav__meta">Sizing &amp; Care</span></a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- TOAST STATUS -->
+  <div id="bag-status" role="status" aria-live="polite"></div>
+
+  <script src="kova-core.js?v=9" defer></script>
+  <script src="pdp.js?v=5" defer></script>
+</body>
+</html>
