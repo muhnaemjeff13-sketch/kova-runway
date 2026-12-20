@@ -7891,6 +7891,26 @@ runway-section {
 
 .rw__panel-head {
   padding: 28px var(--rw-panel-pad) 16px;
+  align-items: flex-start;
+}
+
+.rw__panel-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rw__panel-look {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rw-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .rw__items {
@@ -8316,6 +8336,11 @@ dialog.bundle-modal[open].is-closing::backdrop {
     right: 6px;
   }
 
+  .rw__type {
+    font-size: 10px;
+    letter-spacing: .05em;
+  }
+
   dialog.qv-modal {
     width: min(740px, calc(100% - 24px));
     height: min(82dvh, 660px);
@@ -8440,6 +8465,11 @@ dialog.bundle-modal[open].is-closing::backdrop {
     top: auto;
     bottom: 6px;
     right: 6px;
+  }
+
+  .rw__type {
+    font-size: 10px;
+    letter-spacing: .05em;
   }
 
   /* Mobile FLIP "View Look" Lightbox Clears Sticky Header & Stays Fixed Throughout Close FLIP */

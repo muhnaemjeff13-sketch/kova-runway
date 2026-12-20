@@ -23,7 +23,7 @@
   <link rel="preload" as="image" href="assets/kova-campaign-hero.jpg?v=2" fetchpriority="high">
   <link rel="preload" as="image" href="assets/model-m-1.webp">
   <script>try{if(localStorage.getItem('kova-theme-v1')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=14">
   <link rel="stylesheet" href="pdp.css?v=5">
 </head>
 <body>
@@ -167,7 +167,7 @@
               <div class="rw__head">
                 <div class="rw__intro">
                   <h2 class="rw__title">Try the Look.</h2>
-                  <p class="rw__sub">Fourteen looks across Men &amp; Women, styled head to toe. Tap a pin to see the piece.</p>
+                  <p class="rw__sub">Fourteen modular looks across Men and Women. Drag to spin, or select the center look to inspect each piece.</p>
                 </div>
                 <div class="rw__edit-tabs" role="tablist" aria-label="Runway department" data-rw-edit-tabs>
                   <button type="button" class="rw__edit-tab is-active" data-rw-edit="men" role="tab" aria-selected="true">Men <span>07</span></button>
@@ -479,7 +479,10 @@
             <aside class="rw__panel has-rule" aria-label="In this look">
               <div class="rw__panel-inner">
                 <div class="rw__panel-head">
-                  <h3 class="rw__panel-title">In this look</h3>
+                  <div class="rw__panel-heading">
+                    <h3 class="rw__panel-title">In this look</h3>
+                    <span class="rw__panel-look" data-rw-panel-look>01 · The City Edit</span>
+                  </div>
                   <span class="rw__label" data-rw-pieces>3 pieces</span>
                 </div>
 
@@ -492,13 +495,12 @@
                   <ul class="rw__items" role="list">
                     <!-- 1: Charcoal Ribbed Knit -->
                     <li class="rw__item" data-rw-card="1" style="--i:1" data-title="Charcoal Ribbed Knit" data-product-id="knit-charcoal">
-                      <span class="rw__tag" aria-hidden="true"><span class="rw__tag-text">New</span></span>
                       <a class="rw__media" href="#product-knit-charcoal" data-quick-view="knit-charcoal" tabindex="-1" aria-hidden="true">
                         <img src="assets/kova-knit-charcoal.jpg" width="400" height="500" loading="lazy" decoding="async" alt="">
                         <span class="rw__num">1</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Knitwear</span>
+                        <span class="rw__type">Men · Knitwear</span>
                         <a class="rw__name" href="#product-knit-charcoal" data-quick-view="knit-charcoal">Charcoal Ribbed Knit</a>
                         <span class="rw__price"><span>₱1,990.00</span></span>
                       </div>
@@ -539,7 +541,7 @@
                         <span class="rw__num">2</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Denim</span>
+                        <span class="rw__type">Men · Denim</span>
                         <a class="rw__name" href="#product-denim-indigo" data-quick-view="denim-indigo">Relaxed Indigo Wide Denim</a>
                         <span class="rw__price"><span>₱2,490.00</span></span>
                       </div>
@@ -581,7 +583,7 @@
                         <span class="rw__num">3</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Footwear</span>
+                        <span class="rw__type">Unisex · Footwear</span>
                         <a class="rw__name" href="#product-kova-low-01" data-quick-view="kova-low-01">KOVA Low 01</a>
                         <span class="rw__price"><span>₱2,990.00</span></span>
                       </div>
@@ -636,7 +638,7 @@
                     </div>
                     <button type="button" class="rw__cta" data-rw-all>
                       <span class="rw__cta-add">Add full look to bag</span>
-                      <span class="rw__cta-m">Add full look — ₱6,723.00</span>
+                      <span class="rw__cta-m">Add full look · ₱6,723.00</span>
                       <span class="rw__cta-done">Full look in your bag</span>
                       <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
                       <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -659,7 +661,7 @@
                         <span class="rw__num">1</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Jersey</span>
+                        <span class="rw__type">Unisex · Jersey</span>
                         <a class="rw__name" href="#product-tee-white" data-quick-view="tee-white">Boxy Heavyweight Tee — White</a>
                         <span class="rw__price"><span>₱790.00</span></span>
                       </div>
@@ -696,13 +698,12 @@
 
                     <!-- 2: Washed Charcoal Wide Denim -->
                     <li class="rw__item" data-rw-card="2" style="--i:2" data-title="Washed Charcoal Wide Denim" data-product-id="denim-charcoal">
-                      <span class="rw__tag" aria-hidden="true"><span class="rw__tag-text">New</span></span>
                       <a class="rw__media" href="#product-denim-charcoal" data-quick-view="denim-charcoal" tabindex="-1" aria-hidden="true">
                         <img src="assets/kova-denim-charcoal.jpg" width="400" height="500" loading="lazy" decoding="async" alt="">
                         <span class="rw__num">2</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Denim</span>
+                        <span class="rw__type">Men · Denim</span>
                         <a class="rw__name" href="#product-denim-charcoal" data-quick-view="denim-charcoal">Washed Charcoal Wide Denim</a>
                         <span class="rw__price"><span>₱2,490.00</span></span>
                       </div>
@@ -739,13 +740,12 @@
 
                     <!-- 3: KOVA Court 02 -->
                     <li class="rw__item" data-rw-card="3" style="--i:3" data-title="KOVA Court 02" data-product-id="kova-court-02">
-                      <span class="rw__tag" aria-hidden="true"><span class="rw__tag-text">New</span></span>
                       <a class="rw__media" href="#product-kova-court-02" data-quick-view="kova-court-02" tabindex="-1" aria-hidden="true">
                         <img src="assets/kova-court-02.jpg" width="400" height="500" loading="lazy" decoding="async" alt="">
                         <span class="rw__num">3</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Footwear</span>
+                        <span class="rw__type">Unisex · Footwear</span>
                         <a class="rw__name" href="#product-kova-court-02" data-quick-view="kova-court-02">KOVA Court 02</a>
                         <span class="rw__price"><span>₱2,990.00</span></span>
                       </div>
@@ -800,7 +800,7 @@
                     </div>
                     <button type="button" class="rw__cta" data-rw-all>
                       <span class="rw__cta-add">Add full look to bag</span>
-                      <span class="rw__cta-m">Add full look — ₱5,643.00</span>
+                      <span class="rw__cta-m">Add full look · ₱5,643.00</span>
                       <span class="rw__cta-done">Full look in your bag</span>
                       <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
                       <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -823,7 +823,7 @@
                         <span class="rw__num">1</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Knitwear</span>
+                        <span class="rw__type">Men · Knitwear</span>
                         <a class="rw__name" href="#product-knit-olive" data-quick-view="knit-olive">Olive Ribbed Knit</a>
                         <span class="rw__price"><span>₱1,990.00</span></span>
                       </div>
@@ -864,7 +864,7 @@
                         <span class="rw__num">2</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Tailoring</span>
+                        <span class="rw__type">Men · Tailoring</span>
                         <a class="rw__name" href="#product-trouser-umber" data-quick-view="trouser-umber">Wide Umber Twill Trouser</a>
                         <span class="rw__price"><span>₱1,990.00</span></span>
                       </div>
@@ -906,7 +906,7 @@
                         <span class="rw__num">3</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Footwear</span>
+                        <span class="rw__type">Unisex · Footwear</span>
                         <a class="rw__name" href="#product-kova-low-01" data-quick-view="kova-low-01">KOVA Low 01</a>
                         <span class="rw__price"><span>₱2,990.00</span></span>
                       </div>
@@ -961,7 +961,7 @@
                     </div>
                     <button type="button" class="rw__cta" data-rw-all>
                       <span class="rw__cta-add">Add full look to bag</span>
-                      <span class="rw__cta-m">Add full look — ₱6,273.00</span>
+                      <span class="rw__cta-m">Add full look · ₱6,273.00</span>
                       <span class="rw__cta-done">Full look in your bag</span>
                       <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
                       <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -984,7 +984,7 @@
                         <span class="rw__num">1</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Jersey</span>
+                        <span class="rw__type">Unisex · Jersey</span>
                         <a class="rw__name" href="#product-tee-noir" data-quick-view="tee-noir">Boxy Heavyweight Tee — Noir</a>
                         <span class="rw__price"><span>₱790.00</span></span>
                       </div>
@@ -1026,7 +1026,7 @@
                         <span class="rw__num">2</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Denim</span>
+                        <span class="rw__type">Men · Denim</span>
                         <a class="rw__name" href="#product-denim-indigo" data-quick-view="denim-indigo">Relaxed Indigo Wide Denim</a>
                         <span class="rw__price"><span>₱2,490.00</span></span>
                       </div>
@@ -1068,7 +1068,7 @@
                         <span class="rw__num">3</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Footwear</span>
+                        <span class="rw__type">Unisex · Footwear</span>
                         <a class="rw__name" href="#product-kova-noir-03" data-quick-view="kova-noir-03">KOVA Noir 03</a>
                         <span class="rw__price"><span>₱2,990.00</span></span>
                       </div>
@@ -1123,7 +1123,7 @@
                     </div>
                     <button type="button" class="rw__cta" data-rw-all>
                       <span class="rw__cta-add">Add full look to bag</span>
-                      <span class="rw__cta-m">Add full look — ₱5,643.00</span>
+                      <span class="rw__cta-m">Add full look · ₱5,643.00</span>
                       <span class="rw__cta-done">Full look in your bag</span>
                       <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
                       <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -1146,7 +1146,7 @@
                         <span class="rw__num">1</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Knitwear</span>
+                        <span class="rw__type">Men · Knitwear</span>
                         <a class="rw__name" href="#product-knit-rust" data-quick-view="knit-rust">Rust Ribbed Knit</a>
                         <span class="rw__price"><span>₱1,990.00</span></span>
                       </div>
@@ -1182,13 +1182,12 @@
 
                     <!-- 2: Washed Charcoal Wide Denim -->
                     <li class="rw__item" data-rw-card="2" style="--i:2" data-title="Washed Charcoal Wide Denim" data-product-id="denim-charcoal">
-                      <span class="rw__tag" aria-hidden="true"><span class="rw__tag-text">New</span></span>
                       <a class="rw__media" href="#product-denim-charcoal" data-quick-view="denim-charcoal" tabindex="-1" aria-hidden="true">
                         <img src="assets/kova-denim-charcoal.jpg" width="400" height="500" loading="lazy" decoding="async" alt="">
                         <span class="rw__num">2</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Denim</span>
+                        <span class="rw__type">Men · Denim</span>
                         <a class="rw__name" href="#product-denim-charcoal" data-quick-view="denim-charcoal">Washed Charcoal Wide Denim</a>
                         <span class="rw__price"><span>₱2,490.00</span></span>
                       </div>
@@ -1230,7 +1229,7 @@
                         <span class="rw__num">3</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Footwear</span>
+                        <span class="rw__type">Unisex · Footwear</span>
                         <a class="rw__name" href="#product-kova-noir-03" data-quick-view="kova-noir-03">KOVA Noir 03</a>
                         <span class="rw__price"><span>₱2,990.00</span></span>
                       </div>
@@ -1285,7 +1284,7 @@
                     </div>
                     <button type="button" class="rw__cta" data-rw-all>
                       <span class="rw__cta-add">Add full look to bag</span>
-                      <span class="rw__cta-m">Add full look — ₱6,723.00</span>
+                      <span class="rw__cta-m">Add full look · ₱6,723.00</span>
                       <span class="rw__cta-done">Full look in your bag</span>
                       <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
                       <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -1308,7 +1307,7 @@
                         <span class="rw__num">1</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Fleece</span>
+                        <span class="rw__type">Unisex · Fleece</span>
                         <a class="rw__name" href="#product-crew-heather" data-quick-view="crew-heather">Heather 520gsm Crewneck</a>
                         <span class="rw__price"><span>₱1,490.00</span></span>
                       </div>
@@ -1350,7 +1349,7 @@
                         <span class="rw__num">2</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Denim</span>
+                        <span class="rw__type">Men · Denim</span>
                         <a class="rw__name" href="#product-denim-indigo" data-quick-view="denim-indigo">Relaxed Indigo Wide Denim</a>
                         <span class="rw__price"><span>₱2,490.00</span></span>
                       </div>
@@ -1387,13 +1386,12 @@
 
                     <!-- 3: KOVA Court 02 -->
                     <li class="rw__item" data-rw-card="3" style="--i:3" data-title="KOVA Court 02" data-product-id="kova-court-02">
-                      <span class="rw__tag" aria-hidden="true"><span class="rw__tag-text">New</span></span>
                       <a class="rw__media" href="#product-kova-court-02" data-quick-view="kova-court-02" tabindex="-1" aria-hidden="true">
                         <img src="assets/kova-court-02.jpg" width="400" height="500" loading="lazy" decoding="async" alt="">
                         <span class="rw__num">3</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Footwear</span>
+                        <span class="rw__type">Unisex · Footwear</span>
                         <a class="rw__name" href="#product-kova-court-02" data-quick-view="kova-court-02">KOVA Court 02</a>
                         <span class="rw__price"><span>₱2,990.00</span></span>
                       </div>
@@ -1448,7 +1446,7 @@
                     </div>
                     <button type="button" class="rw__cta" data-rw-all>
                       <span class="rw__cta-add">Add full look to bag</span>
-                      <span class="rw__cta-m">Add full look — ₱6,273.00</span>
+                      <span class="rw__cta-m">Add full look · ₱6,273.00</span>
                       <span class="rw__cta-done">Full look in your bag</span>
                       <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
                       <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -1466,13 +1464,12 @@
                   <ul class="rw__items" role="list">
                     <!-- 1: Navy 520gsm Crewneck -->
                     <li class="rw__item" data-rw-card="1" style="--i:1" data-title="Navy 520gsm Crewneck" data-product-id="crew-navy">
-                      <span class="rw__tag" aria-hidden="true"><span class="rw__tag-text">New</span></span>
                       <a class="rw__media" href="#product-crew-navy" data-quick-view="crew-navy" tabindex="-1" aria-hidden="true">
                         <img src="assets/kova-crew-navy.jpg" width="400" height="500" loading="lazy" decoding="async" alt="">
                         <span class="rw__num">1</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Fleece</span>
+                        <span class="rw__type">Men · Fleece</span>
                         <a class="rw__name" href="#product-crew-navy" data-quick-view="crew-navy">Navy 520gsm Crewneck</a>
                         <span class="rw__price"><span>₱1,490.00</span></span>
                       </div>
@@ -1508,13 +1505,12 @@
 
                     <!-- 2: Washed Charcoal Wide Denim -->
                     <li class="rw__item" data-rw-card="2" style="--i:2" data-title="Washed Charcoal Wide Denim" data-product-id="denim-charcoal">
-                      <span class="rw__tag" aria-hidden="true"><span class="rw__tag-text">New</span></span>
                       <a class="rw__media" href="#product-denim-charcoal" data-quick-view="denim-charcoal" tabindex="-1" aria-hidden="true">
                         <img src="assets/kova-denim-charcoal.jpg" width="400" height="500" loading="lazy" decoding="async" alt="">
                         <span class="rw__num">2</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Men · Denim</span>
+                        <span class="rw__type">Men · Denim</span>
                         <a class="rw__name" href="#product-denim-charcoal" data-quick-view="denim-charcoal">Washed Charcoal Wide Denim</a>
                         <span class="rw__price"><span>₱2,490.00</span></span>
                       </div>
@@ -1556,7 +1552,7 @@
                         <span class="rw__num">3</span>
                       </a>
                       <div class="rw__info">
-                        <span class="rw__type">KOVA Unisex · Footwear</span>
+                        <span class="rw__type">Unisex · Footwear</span>
                         <a class="rw__name" href="#product-kova-low-01" data-quick-view="kova-low-01">KOVA Low 01</a>
                         <span class="rw__price"><span>₱2,990.00</span></span>
                       </div>
@@ -1611,7 +1607,7 @@
                     </div>
                     <button type="button" class="rw__cta" data-rw-all>
                       <span class="rw__cta-add">Add full look to bag</span>
-                      <span class="rw__cta-m">Add full look — ₱6,273.00</span>
+                      <span class="rw__cta-m">Add full look · ₱6,273.00</span>
                       <span class="rw__cta-done">Full look in your bag</span>
                       <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
                       <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -2137,6 +2133,6 @@
   <div id="bag-status" role="status" aria-live="polite"></div>
 
   <script src="kova-core.js?v=10" defer></script>
-  <script src="runway.js?v=7" defer></script>
+  <script src="runway.js?v=9" defer></script>
 </body>
 </html>

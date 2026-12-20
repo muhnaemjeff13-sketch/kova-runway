@@ -902,6 +902,7 @@
       this.panelEl = this.querySelector('.rw__panel');
       this.liveEl = this.querySelector('[data-rw-live]');
       this.piecesEl = this.querySelector('[data-rw-pieces]');
+      this.panelLookEl = this.querySelector('[data-rw-panel-look]');
       this.counterEl = this.querySelector('[data-rw-counter]');
       this.autoBtn = this.querySelector('[data-rw-auto]');
       this.cursorEl = this.querySelector('[data-rw-cursor]');
@@ -1535,6 +1536,11 @@
       if (this.liveEl && activeHero) {
         this.liveEl.textContent = activeHero.dataset.label || '';
       }
+      if (this.panelLookEl && activeHero) {
+        const num = String(nextIdx + 1).padStart(2, '0');
+        const lookName = activeHero.dataset.name || '';
+        this.panelLookEl.textContent = lookName ? `${num} · ${lookName}` : num;
+      }
 
       this.ticks.forEach((t, j) => {
         t.setAttribute('aria-current', j === nextIdx ? 'true' : 'false');
@@ -1636,7 +1642,7 @@
                 <span class="rw__num">${cardNum}</span>
               </a>
               <div class="rw__info">
-                <span class="rw__type">${esc(item.vendor)}</span>
+                <span class="rw__type">${esc(item.vendor.replace(/^KOVA\s+/i, ''))}</span>
                 <a class="rw__name" href="product.html?id=${encodeURIComponent(item.id)}">${esc(item.name)}</a>
                 <span class="rw__price"><span>${MONEY.format(item.price)}</span></span>
                 ${item.modelFit ? `<span class="rw__fit-note">${esc(item.modelFit)}</span>` : ''}
@@ -1690,7 +1696,7 @@
             </div>
             <button type="button" class="rw__cta" data-rw-all>
               <span class="rw__cta-add">Add full look to bag</span>
-              <span class="rw__cta-m">Add full look — ${MONEY.format(discounted)}</span>
+              <span class="rw__cta-m">Add full look · ${MONEY.format(discounted)}</span>
               <span class="rw__cta-done">Full look in your bag</span>
               <svg class="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
               <svg class="rw__cta-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
@@ -1807,6 +1813,13 @@
         this.ticks.forEach((t, i) => {
           t.setAttribute('aria-current', i === safeTarget ? 'true' : 'false');
         });
+        if (this.panelLookEl && looks[safeTarget]) {
+          const num = String(safeTarget + 1).padStart(2, '0');
+          this.panelLookEl.textContent = `${num} · ${looks[safeTarget].name}`;
+        }
+        if (this.counterEl) {
+          this.counterEl.textContent = `${String(safeTarget + 1).padStart(2, '0')} / ${String(this.n).padStart(2, '0')}`;
+        }
         this.style.setProperty('--rw-progress', String((safeTarget + 1) / this.n));
         if (this.liveEl) {
           const label = safeEdit === 'women' ? 'Women' : 'Men';
@@ -2880,8 +2893,8 @@
       if (ctaLabelEl) {
         ctaLabelEl.textContent =
           remaining.length === allCards.length
-            ? `Add full look to bag — ${MONEY.format(finalTotal)}`
-            : `Add remaining ${remaining.length} piece${remaining.length > 1 ? 's' : ''} — ${MONEY.format(finalTotal)}`;
+            ? `Add full look to bag · ${MONEY.format(finalTotal)}`
+            : `Add remaining ${remaining.length} piece${remaining.length > 1 ? 's' : ''} · ${MONEY.format(finalTotal)}`;
       }
 
       this._bundleState = { panel, cards: allCards };
