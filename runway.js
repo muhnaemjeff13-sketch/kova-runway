@@ -6,6 +6,7 @@
 
   const {
     CATALOG_DATA,
+    ITEM_EXTRA_META,
     validateCatalog,
     MONEY,
     clamp,
@@ -38,11 +39,17 @@
       this.searchEl = document.getElementById('shop-search');
       this.sortEl = document.getElementById('shop-sort');
       this.emptyEl = document.getElementById('shop-empty');
+      this.countEl = document.getElementById('shop-count');
+      this.moreWrapEl = document.getElementById('shop-more-wrap');
+      this.moreBtnEl = document.getElementById('shop-more-btn');
+      this.resetBtnEl = document.getElementById('shop-reset-btn');
 
       this.department = 'all';
       this.category = 'all';
       this.query = '';
       this.sort = 'featured';
+      this.showAll = false;
+      this.initialLimit = 12;
       this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.cardObserver = null;
       this.tabIndicator = null;
@@ -54,6 +61,38 @@
         this.syncCategoryCounts();
         this.render({ animateTab: false });
       }
+    }
+
+    closeAllQuickAdd(exceptCard = null) {
+      if (!this.gridEl) return;
+      this.gridEl.querySelectorAll('.shop-card.is-open').forEach((card) => {
+        if (card === exceptCard) return;
+        card.classList.remove('is-open');
+        const sizesBox = card.querySelector('.shop-card__sizes');
+        const toggle = card.querySelector('[data-shop-quick]');
+        if (sizesBox) sizesBox.hidden = true;
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    resetAllFilters() {
+      this.department = 'all';
+      this.category = 'all';
+      this.query = '';
+      this.sort = 'featured';
+      if (this.categorySelectEl) this.categorySelectEl.value = 'all';
+      if (this.searchEl) this.searchEl.value = '';
+      if (this.sortEl) this.sortEl.value = 'featured';
+      if (this.filtersEl) {
+        this.filtersEl.querySelectorAll('[data-dept]').forEach((btn) => {
+          const active = btn.dataset.dept === 'all';
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+      this.syncCategoryCounts();
+      requestAnimationFrame(() => this.moveTabIndicator(true));
+      this.render({ animateTab: true });
     }
 
     setDepartment(dept, { animate = true } = {}) {
@@ -199,13 +238,51 @@
         });
       }
 
+      if (this.moreBtnEl) {
+        this.moreBtnEl.addEventListener('click', () => {
+          this.showAll = true;
+          this.render({ animateTab: false });
+        });
+      }
+
+      if (this.resetBtnEl) {
+        this.resetBtnEl.addEventListener('click', () => {
+          this.resetAllFilters();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') this.closeAllQuickAdd();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.shop-card')) this.closeAllQuickAdd();
+      });
+
       this.gridEl.addEventListener('click', async (e) => {
+        const quickClose = e.target.closest('[data-shop-quick-close]');
+        if (quickClose) {
+          const card = quickClose.closest('.shop-card');
+          if (card) {
+            card.classList.remove('is-open');
+            const sizesBox = card.querySelector('.shop-card__sizes');
+            const toggle = card.querySelector('[data-shop-quick]');
+            if (sizesBox) sizesBox.hidden = true;
+            if (toggle) {
+              toggle.setAttribute('aria-expanded', 'false');
+              toggle.focus();
+            }
+          }
+          return;
+        }
+
         const quickToggle = e.target.closest('[data-shop-quick]');
         if (quickToggle) {
           const card = quickToggle.closest('.shop-card');
           const sizesBox = card && card.querySelector('.shop-card__sizes');
           if (!card || !sizesBox) return;
           const open = sizesBox.hidden;
+          if (open) this.closeAllQuickAdd(card);
           sizesBox.hidden = !open;
           card.classList.toggle('is-open', open);
           quickToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -258,37 +335,31 @@
       }
       if (this.sort === 'featured' && this.department === 'all' && this.category === 'all' && !this.query) {
         const editorialOrder = [
-          // Row 1 (2 + 1): Mid 04 Crimson + Crew Sand
-          'kova-mid-crimson',
-          'crew-sand',
-          // Row 2 (1 + 1 + 1): 3-up apparel
+          // Row 1 (4-col): Signature tonal Hero/Runway icons + KOVA Mid 04 lead drop
           'knit-charcoal',
-          'trouser-espresso',
+          'crew-sand',
           'denim-indigo',
-          // Row 3 (1 + 2): Turtleneck + Low 01
-          'knit-turtleneck',
+          'kova-mid-crimson',
+          // Row 2 (4-col): Balanced Women / Unisex / Men silhouettes
+          'trouser-espresso',
           'kova-low-01',
-          // Row 4 (2 + 1): Low 05 Crimson + Tee White
-          'kova-jlow-crimson',
+          'knit-turtleneck',
           'tee-white',
-          // Row 5 (1 + 1 + 1): 3-up apparel
+          // Row 3 (4-col): Completing the 12 curated default homepage pieces
           'denim-charcoal',
           'hoodie-olive-w',
-          'trouser-slate',
-          // Row 6 (1 + 2): Knit Olive + Court 02
-          'knit-olive',
-          'kova-court-02',
-          // Row 7 (2 + 1): Mid 04 Mocha + Trouser Umber
           'kova-mid-mocha',
-          'trouser-umber',
-          // Row 8 (1 + 1 + 1): 3-up apparel
           'shirt-poplin',
+          // Expanded Archive (pieces 13–23 via "View all 23 pieces" or filters)
+          'kova-court-02',
+          'knit-olive',
+          'trouser-slate',
+          'kova-jlow-crimson',
+          'trouser-umber',
           'tee-noir',
           'knit-rust',
-          // Row 9 (1 + 2): Crew Heather + Noir 03
-          'crew-heather',
           'kova-noir-03',
-          // Row 10 (2 + 1): Low 05 Mocha + Crew Navy
+          'crew-heather',
           'kova-jlow-mocha',
           'crew-navy',
         ];
@@ -301,21 +372,57 @@
       return list;
     }
 
+    getColorwaySiblings(item) {
+      const meta = ITEM_EXTRA_META && ITEM_EXTRA_META[item.id];
+      if (!meta || !meta.colorwayGroup) return [];
+      const group = meta.colorwayGroup;
+      const sibs = this.bag.catalog.items.filter((it) => {
+        const m = ITEM_EXTRA_META && ITEM_EXTRA_META[it.id];
+        return m && m.colorwayGroup === group;
+      });
+      return sibs.length >= 2 ? sibs : [];
+    }
+
     render({ animateTab = false } = {}) {
-      const items = this.getFilteredItems();
-      if (this.emptyEl) this.emptyEl.hidden = items.length > 0;
+      const allMatches = this.getFilteredItems();
+      const isDefaultView =
+        this.department === 'all' && this.category === 'all' && !this.query && this.sort === 'featured';
+      const shouldTruncate = isDefaultView && !this.showAll && allMatches.length > this.initialLimit;
+      const items = shouldTruncate ? allMatches.slice(0, this.initialLimit) : allMatches;
+
+      if (this.emptyEl) this.emptyEl.hidden = allMatches.length > 0;
+      if (this.moreWrapEl) {
+        this.moreWrapEl.hidden = !shouldTruncate;
+        if (this.moreBtnEl && shouldTruncate) {
+          this.moreBtnEl.textContent = `View all ${allMatches.length} pieces →`;
+        }
+      }
+      if (this.countEl) {
+        if (allMatches.length === 0) {
+          this.countEl.textContent = '0 pieces';
+        } else if (shouldTruncate) {
+          this.countEl.textContent = `Showing ${items.length} of ${allMatches.length}`;
+        } else {
+          this.countEl.textContent = `${allMatches.length} ${allMatches.length === 1 ? 'piece' : 'pieces'}`;
+        }
+      }
+
       if (this.cardObserver) this.cardObserver.disconnect();
       this.gridEl.innerHTML = '';
 
-      const isEditorialGrid =
-        this.department === 'all' && this.category === 'all' && !this.query && this.sort === 'featured';
+      const DROP_SHOE_IDS = new Set([
+        'kova-mid-crimson',
+        'kova-mid-mocha',
+        'kova-jlow-crimson',
+        'kova-jlow-mocha',
+      ]);
 
       const frag = document.createDocumentFragment();
       items.forEach((item, idx) => {
         const card = document.createElement('article');
         const classes = ['shop-card'];
         if (item.category === 'footwear') classes.push('shop-card--footwear');
-        if (isEditorialGrid && item.category === 'footwear') classes.push('shop-card--lead');
+        if (DROP_SHOE_IDS.has(item.id)) classes.push('shop-card--drop-shoe');
         if (animateTab && !this.reducedMotion) classes.push('shop-card--tab-in');
         else classes.push('is-revealed');
         card.className = classes.join(' ');
@@ -335,6 +442,20 @@
           'pulse-heart--overlay'
         );
         const pdpHref = `product.html?id=${encodeURIComponent(item.id)}`;
+        const cleanVendor = item.vendor.replace(/^KOVA\s+/i, '');
+
+        const siblings = this.getColorwaySiblings(item);
+        const swatchesHtml = siblings.length
+          ? `<div class="shop-card__swatches" aria-label="Available finishes">${siblings
+              .map((sib) => {
+                const sm = ITEM_EXTRA_META[sib.id];
+                const isCur = sib.id === item.id;
+                const label = sm && sm.colorName ? sm.colorName : sib.name;
+                const hex = sm && sm.swatch ? sm.swatch : '#888';
+                return `<a href="product.html?id=${encodeURIComponent(sib.id)}" class="shop-card__swatch${isCur ? ' is-current' : ''}" style="--swatch:${escHtml(hex)}" title="${escHtml(label)}" aria-label="${escHtml(sib.name)} (${escHtml(label)})"${isCur ? ' aria-current="true"' : ''}></a>`;
+              })
+              .join('')}</div>`
+          : '';
 
         card.innerHTML = `
           <div class="shop-card__media-wrap">
@@ -343,18 +464,25 @@
               <img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" loading="lazy" decoding="async">
             </a>
             ${heartHtml}
+            <div class="shop-card__sizes" hidden>
+              <div class="shop-card__sizes-head">
+                <span class="shop-card__sizes-label">Select ${escHtml((item.optionName || 'size').toLowerCase())}</span>
+                <button type="button" class="shop-card__sizes-close" data-shop-quick-close aria-label="Close size picker">×</button>
+              </div>
+              <div class="shop-card__sizes-grid">${sizesHtml}</div>
+            </div>
           </div>
           <div class="shop-card__meta">
             <div class="shop-card__copy">
-              <span class="shop-card__vendor">${escHtml(item.vendor)}</span>
+              <span class="shop-card__vendor">${escHtml(cleanVendor)}</span>
               <a href="${pdpHref}" class="shop-card__name">${escHtml(item.name)}</a>
+              ${swatchesHtml}
             </div>
             <div class="shop-card__right">
               <span class="shop-card__price">${MONEY.format(item.price)}</span>
               <button type="button" class="shop-card__quick-toggle" data-shop-quick aria-expanded="false">Quick add +</button>
             </div>
           </div>
-          <div class="shop-card__sizes" hidden>${sizesHtml}</div>
         `;
         frag.appendChild(card);
       });

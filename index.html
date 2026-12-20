@@ -23,7 +23,7 @@
   <link rel="preload" as="image" href="assets/kova-campaign-hero.jpg?v=2" fetchpriority="high">
   <link rel="preload" as="image" href="assets/model-m-1.webp">
   <script>try{if(localStorage.getItem('kova-theme-v1')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <link rel="stylesheet" href="pdp.css?v=5">
 </head>
 <body>
@@ -94,7 +94,7 @@
                   <path d="M12 5v14M5 12l7 7 7-7"/>
                 </svg>
               </a>
-              <a href="#shop" class="hero__btn hero__btn--ghost" data-nav="shop">Shop All (19)</a>
+              <a href="#shop" class="hero__btn hero__btn--ghost" data-nav="shop">Shop All (23)</a>
             </div>
           </div>
 
@@ -1665,15 +1665,24 @@
           </div>
         </div>
 
-        <div class="shop__filters" role="tablist" aria-label="Shop by department" id="shop-filters">
-          <button type="button" class="shop__chip is-active" data-dept="all" role="tab" aria-selected="true">All <span>23</span></button>
-          <button type="button" class="shop__chip" data-dept="women" role="tab" aria-selected="false">Women <span>6</span></button>
-          <button type="button" class="shop__chip" data-dept="men" role="tab" aria-selected="false">Men <span>7</span></button>
-          <button type="button" class="shop__chip" data-dept="unisex" role="tab" aria-selected="false">Unisex <span>10</span></button>
+        <div class="shop__filters-bar">
+          <div class="shop__filters" role="tablist" aria-label="Shop by department" id="shop-filters">
+            <button type="button" class="shop__chip is-active" data-dept="all" role="tab" aria-selected="true">All <span>23</span></button>
+            <button type="button" class="shop__chip" data-dept="women" role="tab" aria-selected="false">Women <span>6</span></button>
+            <button type="button" class="shop__chip" data-dept="men" role="tab" aria-selected="false">Men <span>7</span></button>
+            <button type="button" class="shop__chip" data-dept="unisex" role="tab" aria-selected="false">Unisex <span>10</span></button>
+          </div>
+          <span id="shop-count" class="shop__count" aria-live="polite">Showing 12 of 23</span>
         </div>
 
         <div id="shop-grid" class="shop__grid"></div>
-        <p id="shop-empty" class="shop__empty" hidden>No pieces match your search. Try another term or reset the category filter.</p>
+        <div id="shop-more-wrap" class="shop__more-wrap" hidden>
+          <button type="button" id="shop-more-btn" class="shop__more-btn">View all 23 pieces →</button>
+        </div>
+        <div id="shop-empty" class="shop__empty" hidden>
+          <p>No pieces match your current filters.</p>
+          <button type="button" id="shop-reset-btn" class="shop__reset-btn">Reset all filters</button>
+        </div>
       </div>
     </section>
 
@@ -2127,7 +2136,7 @@
   <!-- TOAST STATUS -->
   <div id="bag-status" role="status" aria-live="polite"></div>
 
-  <script src="kova-core.js?v=9" defer></script>
-  <script src="runway.js?v=6" defer></script>
+  <script src="kova-core.js?v=10" defer></script>
+  <script src="runway.js?v=7" defer></script>
 </body>
 </html>

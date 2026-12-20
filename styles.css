@@ -6347,17 +6347,37 @@ dialog.kova-dialog::backdrop {
    21. Art Director Pass — Editorial Asymmetry, Zero Clutter & Quiet Hierarchy
    ========================================================================== */
 
-/* 1. Asymmetric 3-Column Editorial Shop All (2+1 Lead Row, Zero Orphans) */
+/* 1. Uniform 4-Column Flagship Shop All (COS / UNIQLO / Represent Standard) */
 .shop {
   border-top: 1px solid #e4e4e4;
-  padding: 96px 56px;
+  padding: 88px 56px;
+}
+
+.shop__filters-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #e4e4e4;
+  margin-bottom: 36px;
 }
 
 .shop__filters {
   gap: 24px;
   padding-bottom: 0;
-  border-bottom: 1px solid #e4e4e4;
-  margin-bottom: 40px;
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+.shop__count {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #66625c;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 12px;
 }
 
 .shop__chip {
@@ -6386,34 +6406,173 @@ dialog.kova-dialog::backdrop {
 }
 
 .shop__grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 20px;
 }
 
-.shop-card--lead {
-  grid-column: span 2;
-}
-
-.shop-card--lead .shop-card__media {
-  aspect-ratio: 16 / 9.75;
-}
-
-/* Footwear cards: show full toe-to-heel silhouette without clipping at every viewport */
+/* Footwear cards: full toe-to-heel silhouette with feathered top/bottom edges for zero plinth seams */
 .shop-card--footwear .shop-card__media {
-  background: #f1f0ea;
+  background: var(--studio-plinth);
 }
 
 .shop-card--footwear .shop-card__media img {
   object-fit: contain;
-  padding: 4%;
+  padding: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
 }
 
-.shop-card--lead.shop-card--footwear .shop-card__media img {
-  padding: 2% 4%;
+.shop-card--drop-shoe .shop-card__media img {
+  filter: sepia(0.05) brightness(0.99);
 }
 
-.shop-card--lead .shop-card__name {
-  font-size: var(--t-base);
+/* Colorway Preview Swatch Dots */
+.shop-card__swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.shop-card__swatch {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--swatch, #888);
+  border: 1px solid rgb(21 20 19 / .22);
+  padding: 0;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.shop-card__swatch:hover {
+  transform: scale(1.18);
+}
+
+.shop-card__swatch.is-current {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #151413;
+}
+
+/* Zero-Shift Bottom Photo Overlay Quick-Size Tray */
+.shop-card__media-wrap {
+  overflow: hidden;
+}
+
+.shop-card__media-wrap .shop-card__sizes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  z-index: 4;
+  padding: 12px;
+  background: rgb(255 255 255 / .96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid #e4e4e4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: kova-quick-in 220ms var(--ease-out);
+}
+
+.shop-card__media-wrap .shop-card__sizes[hidden] {
+  display: none;
+}
+
+@keyframes kova-quick-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.shop-card__sizes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shop-card__sizes-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #66625c;
+}
+
+.shop-card__sizes-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #151413;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.shop-card__sizes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shop-card__media-wrap .shop-card__size-btn {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* "View all 23 pieces" Expand CTA & Empty-State Reset CTA */
+.shop__more-wrap {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.shop__more-wrap[hidden] {
+  display: none;
+}
+
+.shop__more-btn,
+.shop__reset-btn {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 1px solid #151413;
+  background: transparent;
+  color: #151413;
+  font-family: inherit;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background 220ms var(--ease-out), color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.shop__more-btn:hover,
+.shop__reset-btn:hover {
+  background: #151413;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.shop__empty p {
+  margin: 0 0 16px;
 }
 
 .shop-card__right {
@@ -6688,10 +6847,45 @@ dialog.lookbook-modal[open] {
 }
 
 :root[data-theme="dark"] .shop,
+:root[data-theme="dark"] .shop__filters-bar,
 :root[data-theme="dark"] .shop__filters,
 :root[data-theme="dark"] .lookbook-modal__head,
 :root[data-theme="dark"] .lookbook-card-head {
   border-color: #262523;
+}
+
+:root[data-theme="dark"] .shop__count,
+:root[data-theme="dark"] .shop-card__sizes-label {
+  color: #9e9991;
+}
+
+:root[data-theme="dark"] .shop-card__media-wrap .shop-card__sizes {
+  background: rgb(20 20 19 / .96);
+  border-top-color: #2f2d2a;
+}
+
+:root[data-theme="dark"] .shop-card__sizes-close {
+  color: #f5f4f2;
+}
+
+:root[data-theme="dark"] .shop-card__swatch {
+  border-color: rgb(245 244 242 / .28);
+}
+
+:root[data-theme="dark"] .shop-card__swatch.is-current {
+  box-shadow: 0 0 0 2px #0e0e0e, 0 0 0 3px #f5f4f2;
+}
+
+:root[data-theme="dark"] .shop__more-btn,
+:root[data-theme="dark"] .shop__reset-btn {
+  border-color: #f5f4f2;
+  color: #f5f4f2;
+}
+
+:root[data-theme="dark"] .shop__more-btn:hover,
+:root[data-theme="dark"] .shop__reset-btn:hover {
+  background: #f5f4f2;
+  color: #0e0e0e;
 }
 
 :root[data-theme="dark"] .lookbook-modal .lookbook-card.is-current .lookbook-card-head {
@@ -6699,6 +6893,13 @@ dialog.lookbook-modal[open] {
 }
 
 /* Art Director Responsive Adjustments */
+@media (max-width: 1199px) {
+  .shop__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+}
+
 @media (max-width: 1099px) {
   .shop,
   .about-sec {
@@ -6710,14 +6911,6 @@ dialog.lookbook-modal[open] {
   .shop__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 16px;
-  }
-
-  .shop-card--lead {
-    grid-column: auto;
-  }
-
-  .shop-card--lead .shop-card__media {
-    aspect-ratio: 4 / 5;
   }
 
   .lookbook-modal .lookbook-grid {
@@ -6732,8 +6925,41 @@ dialog.lookbook-modal[open] {
     padding: 56px 20px;
   }
 
+  .shop__filters-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 0;
+    margin-bottom: 24px;
+  }
+
   .shop__filters {
+    width: 100%;
     gap: 16px;
+    border-bottom: 1px solid #e4e4e4;
+  }
+
+  .shop__count {
+    padding-bottom: 0;
+  }
+
+  .shop-card__media-wrap .shop-card__sizes {
+    padding: 10px;
+  }
+
+  .shop-card__media-wrap .shop-card__size-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+  }
+
+  .shop__more-wrap {
+    margin-top: 32px;
+  }
+
+  .shop__more-btn,
+  .shop__reset-btn {
+    width: 100%;
   }
 
   .lookbook-modal__head {
