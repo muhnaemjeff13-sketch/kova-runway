@@ -253,7 +253,8 @@
           if (this.els.sizeGuideBody) {
             this.els.sizeGuideBody.innerHTML = buildSizeGuideHTML(
               this.state.item.category,
-              this.state.item.department
+              this.state.item.department,
+              this.state.item.sizes
             );
           }
           if (this.els.sizeGuideNote) {
@@ -351,7 +352,7 @@
 
       if (this._resetZoom) this._resetZoom();
 
-      document.title = `${item.name} — KOVA Capsule 01`;
+      document.title = `${item.name} · KOVA Capsule 01`;
       if (updateHistory) {
         const nextUrl = `product.html?id=${encodeURIComponent(item.id)}`;
         window.history.replaceState({ productId: item.id }, '', nextUrl);
@@ -370,13 +371,12 @@
         this.els.badge.hidden = !item.badge;
         this.els.badge.textContent = item.badge === 'New' ? 'New Arrival' : item.badge || '';
       }
-      if (this.els.vendor) this.els.vendor.textContent = item.vendor;
+      if (this.els.vendor) this.els.vendor.textContent = item.vendor.replace(/^KOVA\s+/i, '');
       if (this.els.title) this.els.title.textContent = item.name;
-      if (this.els.rating) this.els.rating.textContent = item.rating || '4.9';
-      if (this.els.reviewCount) {
-        this.els.reviewCount.textContent = `(${item.reviewCount || 96} reviews)`;
+      if (this.els.modelFit) {
+        this.els.modelFit.textContent = item.modelFit || '';
+        this.els.modelFit.hidden = !item.modelFit;
       }
-      if (this.els.modelFit) this.els.modelFit.textContent = item.modelFit || '';
       if (this.els.price) this.els.price.textContent = MONEY.format(item.price);
       if (this.els.desc) this.els.desc.textContent = item.description;
 
@@ -392,7 +392,7 @@
           const num = String(styledLook.index + 1).padStart(2, '0');
           const editLabel = styledLook.edit === 'women' ? 'Women' : 'Men';
           this.els.runwayNote.hidden = false;
-          this.els.runwayText.textContent = `Styled in ${editLabel} Look ${num} — ${styledLook.name}`;
+          this.els.runwayText.textContent = `Styled in ${editLabel} Look ${num} · ${styledLook.name}`;
           this.els.runwayLink.href = `index.html?look=${styledLook.edit}-${styledLook.index}#runway`;
         } else {
           this.els.runwayNote.hidden = true;
@@ -650,17 +650,23 @@
         .map((rel) => {
           const gallery = getProductGallery(rel, this.catalog);
           const cardVisual = gallery[0] && gallery[0].isGenerated ? gallery[0] : gallery[4];
+          const heartHtml = createPulseHeartMarkup(rel, { variant: 'card' }).replace(
+            'pulse-heart--card',
+            'pulse-heart--overlay'
+          );
           return `
             <article class="pdp-rel-card">
-              <a class="pdp-rel-card__media" href="product.html?id=${encodeURIComponent(rel.id)}" aria-label="View ${escHtml(rel.name)}">
-                <img src="${escHtml(cardVisual.src)}" alt="${escHtml(rel.name)}" class="${escHtml(cardVisual.fitClass)}" loading="lazy" decoding="async">
-              </a>
+              <div class="pdp-rel-card__media-wrap">
+                <a class="pdp-rel-card__media" href="product.html?id=${encodeURIComponent(rel.id)}" aria-label="View ${escHtml(rel.name)}">
+                  <img src="${escHtml(cardVisual.src)}" alt="${escHtml(rel.name)}" class="${escHtml(cardVisual.fitClass)}" loading="lazy" decoding="async">
+                </a>
+                ${heartHtml}
+              </div>
               <div class="pdp-rel-card__foot">
                 <div class="pdp-rel-card__info">
                   <a class="pdp-rel-card__name" href="product.html?id=${encodeURIComponent(rel.id)}">${escHtml(rel.name)}</a>
                   <span class="pdp-rel-card__price">${MONEY.format(rel.price)}</span>
                 </div>
-                ${createPulseHeartMarkup(rel, { variant: 'card' })}
               </div>
             </article>
           `;

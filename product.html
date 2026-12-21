@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>try{if(localStorage.getItem('kova-theme-v1')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=12">
-  <link rel="stylesheet" href="pdp.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="pdp.css?v=9">
 </head>
 <body class="pdp-page">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -101,11 +101,11 @@
               </svg>
             </button>
           </div>
+        </div>
 
-          <div class="pdp-runway-note" id="pdp-runway-note" hidden>
-            <span id="pdp-runway-text"></span>
-            <a id="pdp-runway-link" href="index.html#runway">View on 3D Runway →</a>
-          </div>
+        <div class="pdp-runway-note" id="pdp-runway-note" hidden>
+          <span id="pdp-runway-text"></span>
+          <a id="pdp-runway-link" href="index.html#runway">View on 3D Runway →</a>
         </div>
       </div>
 
@@ -114,21 +114,13 @@
         <div class="pdp-buybox__top">
           <div class="pdp-badges">
             <span class="pdp-badge" id="pdp-badge" hidden>New Arrival</span>
-            <span class="pdp-vendor" id="pdp-vendor">KOVA Studio</span>
+            <span class="pdp-vendor" id="pdp-vendor">Studio</span>
           </div>
           <h1 id="pdp-title" class="pdp-title">Loading piece…</h1>
-
-          <div class="pdp-rating-row">
-            <span class="pdp-stars" aria-hidden="true">★★★★★</span>
-            <span class="pdp-rating-score" id="pdp-rating">4.9</span>
-            <span class="pdp-rating-count" id="pdp-review-count">(128 reviews)</span>
-            <span class="pdp-meta-dot" aria-hidden="true">·</span>
-            <span class="pdp-model-fit" id="pdp-model-fit"></span>
-          </div>
+          <p class="pdp-model-fit-line" id="pdp-model-fit"></p>
 
           <div class="pdp-price-row">
             <strong class="pdp-price" id="pdp-price">₱0.00</strong>
-            <span class="pdp-bundle-chip">10% Off 3-Piece Look</span>
           </div>
 
           <p class="pdp-desc" id="pdp-desc"></p>
@@ -469,7 +461,7 @@
   <!-- TOAST STATUS -->
   <div id="bag-status" role="status" aria-live="polite"></div>
 
-  <script src="kova-core.js?v=10" defer></script>
-  <script src="pdp.js?v=5" defer></script>
+  <script src="kova-core.js?v=11" defer></script>
+  <script src="pdp.js?v=6" defer></script>
 </body>
 </html>

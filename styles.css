@@ -8,17 +8,35 @@
   box-sizing: border-box;
 }
 
-/* Subtle architectural thin scrollbars on scrollable containers (preserve scroll affordance) */
-.rw__items,
-.qv-spec__scroll,
-.qv-split,
-.qv-thumbs,
-.bag-drawer__body,
-.lookbook-modal__body,
-.bundle-modal__body,
-.mobile-nav__body {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(21 20 19 / .22) transparent;
+/* Global & container architectural scrollbars (Chromium / Safari) */
+html::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #fff;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: rgb(21 20 19 / .16);
+  border-radius: 0;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: rgb(21 20 19 / .42);
+}
+
+:root[data-theme="dark"]::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+
+:root[data-theme="dark"]::-webkit-scrollbar-thumb {
+  background: rgb(245 244 242 / .18);
+}
+
+:root[data-theme="dark"]::-webkit-scrollbar-thumb:hover {
+  background: rgb(245 244 242 / .45);
 }
 
 .rw__items::-webkit-scrollbar,
@@ -26,11 +44,28 @@
 .qv-split::-webkit-scrollbar,
 .qv-thumbs::-webkit-scrollbar,
 .bag-drawer__body::-webkit-scrollbar,
+.saved-drawer__body::-webkit-scrollbar,
 .lookbook-modal__body::-webkit-scrollbar,
 .bundle-modal__body::-webkit-scrollbar,
-.mobile-nav__body::-webkit-scrollbar {
+.mobile-nav__body::-webkit-scrollbar,
+.pdp-inline-sizechart::-webkit-scrollbar,
+.pdp-sg-table-wrap::-webkit-scrollbar {
   width: 5px;
   height: 5px;
+}
+
+.rw__items::-webkit-scrollbar-track,
+.qv-spec__scroll::-webkit-scrollbar-track,
+.qv-split::-webkit-scrollbar-track,
+.qv-thumbs::-webkit-scrollbar-track,
+.bag-drawer__body::-webkit-scrollbar-track,
+.saved-drawer__body::-webkit-scrollbar-track,
+.lookbook-modal__body::-webkit-scrollbar-track,
+.bundle-modal__body::-webkit-scrollbar-track,
+.mobile-nav__body::-webkit-scrollbar-track,
+.pdp-inline-sizechart::-webkit-scrollbar-track,
+.pdp-sg-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .rw__items::-webkit-scrollbar-thumb,
@@ -38,22 +73,28 @@
 .qv-split::-webkit-scrollbar-thumb,
 .qv-thumbs::-webkit-scrollbar-thumb,
 .bag-drawer__body::-webkit-scrollbar-thumb,
+.saved-drawer__body::-webkit-scrollbar-thumb,
 .lookbook-modal__body::-webkit-scrollbar-thumb,
 .bundle-modal__body::-webkit-scrollbar-thumb,
-.mobile-nav__body::-webkit-scrollbar-thumb {
-  background: rgb(21 20 19 / .22);
-  border-radius: 999px;
+.mobile-nav__body::-webkit-scrollbar-thumb,
+.pdp-inline-sizechart::-webkit-scrollbar-thumb,
+.pdp-sg-table-wrap::-webkit-scrollbar-thumb {
+  background: rgb(21 20 19 / .2);
+  border-radius: 0;
 }
 
-:root[data-theme="dark"] .rw__items,
-:root[data-theme="dark"] .qv-spec__scroll,
-:root[data-theme="dark"] .qv-split,
-:root[data-theme="dark"] .qv-thumbs,
-:root[data-theme="dark"] .bag-drawer__body,
-:root[data-theme="dark"] .lookbook-modal__body,
-:root[data-theme="dark"] .bundle-modal__body,
-:root[data-theme="dark"] .mobile-nav__body {
-  scrollbar-color: rgb(245 244 242 / .24) transparent;
+.rw__items::-webkit-scrollbar-thumb:hover,
+.qv-spec__scroll::-webkit-scrollbar-thumb:hover,
+.qv-split::-webkit-scrollbar-thumb:hover,
+.qv-thumbs::-webkit-scrollbar-thumb:hover,
+.bag-drawer__body::-webkit-scrollbar-thumb:hover,
+.saved-drawer__body::-webkit-scrollbar-thumb:hover,
+.lookbook-modal__body::-webkit-scrollbar-thumb:hover,
+.bundle-modal__body::-webkit-scrollbar-thumb:hover,
+.mobile-nav__body::-webkit-scrollbar-thumb:hover,
+.pdp-inline-sizechart::-webkit-scrollbar-thumb:hover,
+.pdp-sg-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: rgb(21 20 19 / .42);
 }
 
 :root[data-theme="dark"] .rw__items::-webkit-scrollbar-thumb,
@@ -61,10 +102,61 @@
 :root[data-theme="dark"] .qv-split::-webkit-scrollbar-thumb,
 :root[data-theme="dark"] .qv-thumbs::-webkit-scrollbar-thumb,
 :root[data-theme="dark"] .bag-drawer__body::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .saved-drawer__body::-webkit-scrollbar-thumb,
 :root[data-theme="dark"] .lookbook-modal__body::-webkit-scrollbar-thumb,
 :root[data-theme="dark"] .bundle-modal__body::-webkit-scrollbar-thumb,
-:root[data-theme="dark"] .mobile-nav__body::-webkit-scrollbar-thumb {
-  background: rgb(245 244 242 / .24);
+:root[data-theme="dark"] .mobile-nav__body::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .pdp-inline-sizechart::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .pdp-sg-table-wrap::-webkit-scrollbar-thumb {
+  background: rgb(245 244 242 / .22);
+}
+
+:root[data-theme="dark"] .rw__items::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .qv-spec__scroll::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .qv-split::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .qv-thumbs::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .bag-drawer__body::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .saved-drawer__body::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .lookbook-modal__body::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .bundle-modal__body::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .mobile-nav__body::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .pdp-inline-sizechart::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .pdp-sg-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: rgb(245 244 242 / .45);
+}
+
+/* Firefox fallback (isolated so Chromium 121+ keeps custom 6px/5px ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .rw__items,
+  .qv-spec__scroll,
+  .qv-split,
+  .qv-thumbs,
+  .bag-drawer__body,
+  .saved-drawer__body,
+  .lookbook-modal__body,
+  .bundle-modal__body,
+  .mobile-nav__body,
+  .pdp-inline-sizechart,
+  .pdp-sg-table-wrap {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(21 20 19 / .22) transparent;
+  }
+
+  :root[data-theme="dark"],
+  :root[data-theme="dark"] .rw__items,
+  :root[data-theme="dark"] .qv-spec__scroll,
+  :root[data-theme="dark"] .qv-split,
+  :root[data-theme="dark"] .qv-thumbs,
+  :root[data-theme="dark"] .bag-drawer__body,
+  :root[data-theme="dark"] .saved-drawer__body,
+  :root[data-theme="dark"] .lookbook-modal__body,
+  :root[data-theme="dark"] .bundle-modal__body,
+  :root[data-theme="dark"] .mobile-nav__body,
+  :root[data-theme="dark"] .pdp-inline-sizechart,
+  :root[data-theme="dark"] .pdp-sg-table-wrap {
+    scrollbar-color: rgb(245 244 242 / .24) transparent;
+  }
 }
 
 :root {

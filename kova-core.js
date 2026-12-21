@@ -1205,67 +1205,69 @@
      (Details | Materials | Size & Fit — Shipping & Returns excluded per spec)
      ======================================================================== */
 
-  function buildSizeGuideHTML(category, department) {
+  function buildSizeGuideHTML(category, department, availableSizes = null) {
+    const allowed = Array.isArray(availableSizes) && availableSizes.length ? new Set(availableSizes.map(String)) : null;
+    const filterRows = (rows) => (allowed ? rows.filter((r) => allowed.has(String(r[0]))) : rows);
+    const renderTable = (headers, rows) => {
+      const ths = headers.map((h) => `<th>${h}</th>`).join('');
+      const trs = filterRows(rows)
+        .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+        .join('');
+      return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    };
+
     if (category === 'footwear') {
-      return `
-        <table>
-          <thead><tr><th>EU</th><th>US W</th><th>US M</th><th>Foot (cm)</th></tr></thead>
-          <tbody>
-            <tr><td>36</td><td>5.5</td><td>4</td><td>22.8</td></tr>
-            <tr><td>37</td><td>6.5</td><td>5</td><td>23.5</td></tr>
-            <tr><td>38</td><td>7.5</td><td>5.5</td><td>24.0</td></tr>
-            <tr><td>39</td><td>8</td><td>6.5</td><td>24.5</td></tr>
-            <tr><td>40</td><td>8.5</td><td>7</td><td>25.0</td></tr>
-            <tr><td>41</td><td>9.5</td><td>8</td><td>25.7</td></tr>
-            <tr><td>42</td><td>10.5</td><td>9</td><td>26.3</td></tr>
-            <tr><td>43</td><td>11.5</td><td>10</td><td>27.0</td></tr>
-            <tr><td>44</td><td>12.5</td><td>11</td><td>27.7</td></tr>
-            <tr><td>45</td><td>13.5</td><td>12</td><td>28.3</td></tr>
-            <tr><td>46</td><td>14.5</td><td>13</td><td>29.0</td></tr>
-          </tbody>
-        </table>
-      `;
+      return renderTable(
+        ['EU', 'US W', 'US M', 'Foot (cm)'],
+        [
+          ['36', '5.5', '4', '22.8'],
+          ['37', '6.5', '5', '23.5'],
+          ['38', '7.5', '5.5', '24.0'],
+          ['39', '8', '6.5', '24.5'],
+          ['40', '8.5', '7', '25.0'],
+          ['41', '9.5', '8', '25.7'],
+          ['42', '10.5', '9', '26.3'],
+          ['43', '11.5', '10', '27.0'],
+          ['44', '12.5', '11', '27.7'],
+          ['45', '13.5', '12', '28.3'],
+          ['46', '14.5', '13', '29.0'],
+        ]
+      );
     }
     if (category === 'bottoms' && department === 'women') {
-      return `
-        <table>
-          <thead><tr><th>Waist</th><th>Waist (cm)</th><th>Hip (cm)</th><th>Inseam (cm)</th></tr></thead>
-          <tbody>
-            <tr><td>24</td><td>63</td><td>91</td><td>76</td></tr>
-            <tr><td>26</td><td>68</td><td>96</td><td>77</td></tr>
-            <tr><td>28</td><td>73</td><td>101</td><td>77</td></tr>
-            <tr><td>30</td><td>78</td><td>106</td><td>78</td></tr>
-            <tr><td>32</td><td>83</td><td>111</td><td>78</td></tr>
-          </tbody>
-        </table>
-      `;
+      return renderTable(
+        ['Waist', 'Waist (cm)', 'Hip (cm)', 'Inseam (cm)'],
+        [
+          ['24', '63', '91', '76'],
+          ['26', '68', '96', '77'],
+          ['28', '73', '101', '77'],
+          ['30', '78', '106', '78'],
+          ['32', '83', '111', '78'],
+        ]
+      );
     }
     if (category === 'bottoms') {
-      return `
-        <table>
-          <thead><tr><th>Waist</th><th>Waist (cm)</th><th>Inseam (cm)</th><th>Hem (cm)</th></tr></thead>
-          <tbody>
-            <tr><td>28</td><td>74</td><td>79</td><td>25</td></tr>
-            <tr><td>30</td><td>79</td><td>80</td><td>26</td></tr>
-            <tr><td>32</td><td>84</td><td>80</td><td>27</td></tr>
-            <tr><td>34</td><td>89</td><td>81</td><td>28</td></tr>
-            <tr><td>36</td><td>94</td><td>81</td><td>29</td></tr>
-          </tbody>
-        </table>
-      `;
+      return renderTable(
+        ['Waist', 'Waist (cm)', 'Inseam (cm)', 'Hem (cm)'],
+        [
+          ['28', '74', '79', '25'],
+          ['30', '79', '80', '26'],
+          ['32', '84', '80', '27'],
+          ['34', '89', '81', '28'],
+          ['36', '94', '81', '29'],
+        ]
+      );
     }
-    return `
-      <table>
-        <thead><tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th><th>Shoulder (cm)</th></tr></thead>
-        <tbody>
-          <tr><td>XS</td><td>110</td><td>62</td><td>53</td></tr>
-          <tr><td>S</td><td>116</td><td>65</td><td>56</td></tr>
-          <tr><td>M</td><td>122</td><td>68</td><td>58</td></tr>
-          <tr><td>L</td><td>128</td><td>71</td><td>60</td></tr>
-          <tr><td>XL</td><td>134</td><td>74</td><td>62</td></tr>
-        </tbody>
-      </table>
-    `;
+    return renderTable(
+      ['Size', 'Chest (cm)', 'Length (cm)', 'Shoulder (cm)'],
+      [
+        ['XS', '110', '62', '53'],
+        ['S', '116', '65', '56'],
+        ['M', '122', '68', '58'],
+        ['L', '128', '71', '60'],
+        ['XL', '134', '74', '62'],
+      ]
+    );
   }
 
   function getProductTabsData(item) {
@@ -1305,7 +1307,7 @@
             { icon: 'users', text: 'Balanced unisex width accommodating both narrow and standard feet' },
             { icon: 'check', text: 'Complimentary 30-day size exchanges directly through KOVA Studio' },
           ],
-          sizeGuideHTML: buildSizeGuideHTML(item.category, item.department),
+          sizeGuideHTML: buildSizeGuideHTML(item.category, item.department, item.sizes),
         },
       };
     }
@@ -1340,7 +1342,7 @@
             { icon: 'ruler', text: 'Take your regular waist size; belt loops accommodate 30–35mm belts' },
             { icon: 'check', text: 'Full garment measurements below for exact inseam and hem reference' },
           ],
-          sizeGuideHTML: buildSizeGuideHTML(item.category, item.department),
+          sizeGuideHTML: buildSizeGuideHTML(item.category, item.department, item.sizes),
         },
       };
     }
@@ -1384,7 +1386,7 @@
           { icon: 'ruler', text: 'Dropped shoulder line with slightly cropped waist to sit over wide hems' },
           { icon: 'check', text: 'Compare chest and length measurements against your favorite layer below' },
         ],
-        sizeGuideHTML: buildSizeGuideHTML(item.category, item.department),
+        sizeGuideHTML: buildSizeGuideHTML(item.category, item.department, item.sizes),
       },
     };
   }
